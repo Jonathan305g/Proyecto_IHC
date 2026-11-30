@@ -11,9 +11,10 @@ import { BacklogModule } from './backlog/backlog.module'
 import { ScrumModule } from './scrum/scrum.module'
 import { ComparisonModule } from './comparison/comparison.module'
 import { ReportsModule } from './reports/reports.module'
+import { EvaluacionModule } from './evaluacion/evaluacion.module'
 
 @Module({
-  imports: [PlansModule, TasksModule, SessionsModule, EvidencesModule, AnalisisModule, BacklogModule, ScrumModule, ComparisonModule, ReportsModule],
+  imports: [PlansModule, TasksModule, SessionsModule, EvidencesModule, AnalisisModule, BacklogModule, ScrumModule, ComparisonModule, ReportsModule, EvaluacionModule],
   providers: [AuthGuard, { provide: APP_FILTER, useClass: ApiErrorFilter }, { provide: APP_GUARD, useExisting: AuthGuard }],
 })
 export class AppModule {}
