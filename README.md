@@ -1,7 +1,7 @@
 # Usability Test Dashboard · Grupo 6
 
 ## Resumen del proyecto
-Este proyecto constituye la entrega final de la materia **Interacción Humano‑Computador** de la carrera de **Software** de la Universidad Técnica de Ambato. Incluye la planificación, ejecución y documentación de pruebas de usabilidad, así como la implementación de mejoras basadas en los hallazgos del sprint 4 (S4‑09). 
+Proyecto de la materia **Interacción Humano‑Computador** de la carrera de **Software** de la Universidad Técnica de Ambato. Incluye la planificación, ejecución y documentación de pruebas de usabilidad y el seguimiento de las mejoras definidas a partir de sus observaciones.
 
 **Participantes:**
 - Emilio Abril
@@ -44,6 +44,21 @@ Aplicar las migraciones S4 tras S3-08 usando `migrate-sprint4.cjs` como indica l
 guia de instalacion. `npm run verify:sprint4` comprueba la version integrada.
 Las sesiones con participantes y los ajustes derivados corresponden a S4-09/S4-10,
 que quedan fuera de esta entrega por decision del equipo.
+
+## Evaluación integral, capturas e interfaz mejorada
+
+La candidata `0.5.0-rc.1` incorpora un recorrido guiado en `/evaluacion`: contexto y capturas, matriz de criterios, cuestionarios, propuesta visual e informe. Conserva el recorrido de planes, sesiones, revisión, backlog y sprints.
+
+- Nueve grupos con 55 criterios, referencias y evidencia requerida; criterios adicionales editables.
+- Matriz con tareas, observaciones, severidad, mejoras y criterios de aceptación revisados por una persona.
+- SUS de diez preguntas y SEQ por tarea, con persistencia por sesión y tratamiento explícito de respuestas ausentes.
+- Análisis de capturas con Gemini y generación de propuestas HTML navegables y descargables desde mejoras revisadas.
+- PDF, Markdown y CSV; creación de historias desde la matriz con su origen.
+- Ayudas, ejemplos, campos obligatorios/opcionales y protección de cambios sin guardar.
+
+**Instalación adicional:** compilar y ejecutar `node --env-file=backend/.env backend/scripts/migrate-evaluation.cjs --apply`. La migración añade seis tablas y conserva los registros previos. La clave de Gemini permanece en el servidor.
+
+Consultar [instalación y recorrido](docs/evaluacion/INSTALACION_Y_USO.md), [catálogo y matriz de cobertura](docs/evaluacion/CATALOGO_Y_COBERTURA.md), [contratos](docs/evaluacion/ARQUITECTURA_Y_CONTRATOS.md) y [verificación](docs/evaluacion/VERIFICACION.md). La generación visual produce un prototipo para revisar; las sesiones con participantes y la comprobación de mejoras requieren recolección real.
 
 ## Instalacion local
 
