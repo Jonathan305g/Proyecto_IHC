@@ -19,6 +19,7 @@ export default function ReportsPage() {
  async function download(format) { setBusy(true); setError(''); try { const name = await downloadReport(preview.reporte_id, format); setMessage(`Descarga preparada: ${name}`) } catch (e) { setError(e.message) } finally { setBusy(false) } }
  return <div className="scrum-workspace"><PageHeader eyebrow="HU-11 / S4-07" title="Exportar informe" description="Prepara una vista previa y descarga el mismo contenido en Markdown o PDF." />
   <PlanPicker value={p} onChange={changePlan} disabled={busy} />
+  <p className="field-hint"><Link to={`/evaluacion?plan_id=${p}`}>Abrir matrices de evaluación, cuestionarios y propuestas visuales</Link></p>
   {error && <ErrorState message={error} />}{message && <p role="status" className="notice">{message}</p>}
   <form className="form-panel" onSubmit={prepare}><fieldset className="scrum-fieldset" disabled={busy}>
    <div className="scrum-grid">{['desde', 'hasta'].map(k => <label key={k}>{k === 'desde' ? 'Desde (inclusive)' : 'Hasta (exclusivo)'}<input type="datetime-local" step="1" value={dates[k]} onChange={e => { setDates(d => ({ ...d, [k]: e.target.value })); setComparison(null); setSections(s => s.filter(v => v !== 'comparacion')); invalidate() }} /></label>)}</div>

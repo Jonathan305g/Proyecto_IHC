@@ -44,16 +44,20 @@ export default function FindingEditor({ planId, finding, onChanged, onBusy, disa
       <form onSubmit={e => { e.preventDefault(); action('save') }} aria-label="Edición de la propuesta">
         <h3>Revisión humana</h3>
         <fieldset disabled={frozen}><legend>Contenido revisado</legend>
-          <label htmlFor="finding-summary">Resumen revisado</label><textarea id="finding-summary" required maxLength={1000} value={draft.resumen} onChange={e => change('resumen', e.target.value)} />
+          <label htmlFor="finding-summary">Resumen revisado</label><textarea id="finding-summary" required maxLength={1000} aria-describedby="finding-summary-help" placeholder="Ej.: Se necesitó ayuda para encontrar el botón Confirmar." value={draft.resumen} onChange={e => change('resumen', e.target.value)} />
+          <p id="finding-summary-help" className="field-help-text">Describe el problema que demuestran las observaciones de la izquierda. Puedes corregir el texto de IA.</p>
           <label htmlFor="finding-category">Categoría</label><select id="finding-category" value={draft.categoria} onChange={e => change('categoria', e.target.value)}>
             {Object.entries(CATEGORIAS).map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select>
           <label htmlFor="finding-severity">Severidad</label><select id="finding-severity" value={draft.severidad} onChange={e => change('severidad', e.target.value)}>
             {Object.entries(SEVERIDADES).map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select>
-          <label htmlFor="finding-improvement">Mejora sugerida</label><textarea id="finding-improvement" required maxLength={1500} value={draft.mejora_sugerida} onChange={e => change('mejora_sugerida', e.target.value)} />
-          <label htmlFor="finding-criterion">Criterio de aceptación</label><textarea id="finding-criterion" maxLength={3000} value={draft.criterio_aceptacion} onChange={e => change('criterio_aceptacion', e.target.value)} />
-          <p className="field-hint">Obligatorio para aprobar. Describe un resultado observable.</p>
-          <label htmlFor="finding-story-title">Título de historia</label><input id="finding-story-title" maxLength={180} value={title} onChange={e => setTitle(e.target.value)} />
-          <label htmlFor="finding-discard-reason">Motivo del descarte</label><textarea id="finding-discard-reason" maxLength={2000} value={reason} onChange={e => setReason(e.target.value)} />
+          <label htmlFor="finding-improvement">Mejora sugerida</label><textarea id="finding-improvement" required maxLength={1500} aria-describedby="finding-improvement-help" placeholder="Ej.: Destacar Confirmar al finalizar el formulario." value={draft.mejora_sugerida} onChange={e => change('mejora_sugerida', e.target.value)} />
+          <p id="finding-improvement-help" className="field-help-text">Escribe el cambio concreto que resolvería el problema observado.</p>
+          <label htmlFor="finding-criterion">Criterio de aceptación</label><textarea id="finding-criterion" maxLength={3000} aria-describedby="finding-criterion-help" placeholder="Ej.: El botón Confirmar se identifica al finalizar el formulario y puede activarse con Enter." value={draft.criterio_aceptacion} onChange={e => change('criterio_aceptacion', e.target.value)} />
+          <p id="finding-criterion-help" className="field-hint">Obligatorio para aprobar. Explica cómo comprobarás que la mejora funciona.</p>
+          <label htmlFor="finding-story-title">Título de historia</label><input id="finding-story-title" maxLength={180} aria-describedby="finding-story-help" placeholder="Ej.: Mejorar la visibilidad del botón Confirmar" value={title} onChange={e => setTitle(e.target.value)} />
+          <p id="finding-story-help" className="field-help-text">Nombre breve de la mejora que aparecerá en el backlog. Es obligatorio para aprobar.</p>
+          <label htmlFor="finding-discard-reason">Motivo del descarte</label><textarea id="finding-discard-reason" maxLength={2000} aria-describedby="finding-discard-help" placeholder="Completa este campo si decides descartar la propuesta." value={reason} onChange={e => setReason(e.target.value)} />
+          <p id="finding-discard-help" className="field-help-text">Solo se utiliza al descartar. Para guardar o aprobar, puedes dejarlo vacío.</p>
         </fieldset>
         {error && <p role="alert" className="notice notice-error">{error}</p>}
         {pending && <div className="form-actions review-actions">
@@ -61,6 +65,7 @@ export default function FindingEditor({ planId, finding, onChanged, onBusy, disa
           <button className="button button-primary" type="button" disabled={busy || disabled || !canApprove(draft, title)} onClick={() => setConfirm('approve')}>Aprobar y añadir al backlog</button>
           <button className="button button-danger" type="button" disabled={busy || disabled || !reason.trim()} onClick={() => setConfirm('discard')}>Descartar</button>
         </div>}
+        {pending && !canApprove(draft,title) && <p className="field-hint" role="status">Para habilitar la aprobación, completa el resumen, la mejora, el criterio de aceptación y el título de historia.</p>}
       </form>
     </div>
     {finding.comentario_revision && <p className="notice">Motivo: {finding.comentario_revision}</p>}

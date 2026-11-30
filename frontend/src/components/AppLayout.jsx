@@ -6,11 +6,14 @@ const navigation = [
   { to: '/planes', label: 'Planes', icon: '▤' },
   { to: '/sesiones', label: 'Sesiones', icon: '◷' },
   { to: '/resultados', label: 'Resultados', icon: '▥' },
+  { to: '/evaluacion', label: 'Evaluar una interfaz', icon: '▧' },
+  { to: '/instrumentos', label: 'Cuestionarios SUS y SEQ', icon: '☷' },
   { to: '/revision', label: 'Revisión de IA', icon: '✓' },
   { to: '/backlog', label: 'Backlog', icon: '≡' },
   { to: '/sprints', label: 'Sprints del producto', icon: '▦' },
   { to: '/comparacion', label: 'Comparar evaluaciones', icon: '↔' },
   { to: '/informes', label: 'Exportar informe', icon: '⇩' },
+  { to: '/ayuda', label: 'Guía de uso', icon: '?' },
 ]
 
 export default function AppLayout() {

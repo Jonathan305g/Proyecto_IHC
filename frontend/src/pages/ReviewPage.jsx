@@ -71,6 +71,7 @@ export default function ReviewPage() {
   return <div className="review-workspace">
     <PageHeader eyebrow="HU-06 / HU-07" title="Revisión humana de sugerencias" description="Contrasta observaciones y propuestas de IA. Edita y decide antes de incorporar una historia al backlog." />
     <PlanPicker value={planId} onChange={changePlan} disabled={busy} />
+    <div className="workflow-banner"><strong>De la observación a una mejora aprobada</strong><p>1. Selecciona y prepara las observaciones. 2. Revisa y guarda su privacidad antes de ejecutar. 3. Importa los borradores, completa cómo comprobarás cada mejora y decide su aprobación.</p><Link to={`/evaluacion?plan_id=${planId}`}>También puedes evaluar las capturas con una matriz de criterios</Link></div>
     {message && <div className="notice" role="status">{message} {storyId && <Link to={`/historias/${storyId}?plan_id=${planId}`}>Ver historia #{storyId}</Link>}</div>}
     {error && <ErrorState message={error} onRetry={() => setTick(n => n + 1)} />}
     {loading && <LoadingState label="Cargando fuentes y revisión…" />}
@@ -91,6 +92,7 @@ export default function ReviewPage() {
           <option value="">Selecciona un análisis</option>{current.analisis.map(a => <option key={a.id} value={a.id}>#{a.id} · {a.estado}</option>)}
         </select>
         {analysis && <>
+          {analysis.estado==='pendiente'&&!analysis.revision_en&&<p className="notice">Siguiente paso: baja a Revisión de privacidad, confirma los textos y guarda la revisión para habilitar el análisis.</p>}
           <p className="notice" role="status">{analysisNotice(analysis)}</p>
           <ul className="review-group-list">{analysis.grupos.map(g => <li key={g.id}>Grupo {g.id}: <strong>{g.estado}</strong> · intentos {g.intentos}/{analysis.max_intentos}
             {g.error && <span> · {g.error.code}: {g.error.message}</span>}</li>)}</ul>
