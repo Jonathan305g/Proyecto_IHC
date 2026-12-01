@@ -110,6 +110,13 @@ class EvaluacionController {
   ) {
     return this.service.ejecutarIA(p, s, 'prototipo', b)
   }
+  @Post('evaluaciones/:estudioId/prototipos/local') @HttpCode(200) generarLocal(
+    @Param('planId') p: string,
+    @Param('estudioId') s: string,
+    @Body() b: unknown
+  ) {
+    return this.service.generarPrototipoLocal(p, s, b)
+  }
   @Get('evaluaciones/:estudioId/prototipos/:prototipoId') prototipo(
     @Param('planId') p: string,
     @Param('estudioId') s: string,
