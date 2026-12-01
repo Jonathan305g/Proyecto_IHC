@@ -28,7 +28,7 @@ export default function StoryForm({ story, busy, onSave, onCancel }) {
             {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{n}{n === 1 ? ' · Más alta' : n === 5 ? ' · Más baja' : ''}</option>)}</select>
             {errors.prioridad && <p role="alert">{errors.prioridad}</p>}</div>
           <div><label htmlFor="story-points">Puntos</label><input id="story-points" type="number" min="1" max="100" step="1" value={draft.puntos} onChange={e => change('puntos', e.target.value)} aria-describedby="story-points-hint" />
-            <p id="story-points-hint" className="field-hint">Opcional: vacío significa sin estimar.</p>{errors.puntos && <p role="alert">{errors.puntos}</p>}</div>
+            <p id="story-points-hint" className="field-hint">Opcional: vacío significa sin estimar. Los puntos expresan esfuerzo relativo; no equivalen a horas.</p>{errors.puntos && <p role="alert">{errors.puntos}</p>}</div>
           <div><label htmlFor="story-state">Estado</label><select id="story-state" value={draft.estado} onChange={e => change('estado', e.target.value)}>
             {Object.entries(ESTADOS_HISTORIA).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>{errors.estado && <p role="alert">{errors.estado}</p>}</div>
         </div>

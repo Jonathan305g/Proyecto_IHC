@@ -153,6 +153,7 @@ export default function SessionDetailPage() {
           )}
 
           <h2>Tareas a ejecutar ({session.tareas?.length ?? 0})</h2>
+          {session.consentimiento_confirmado&&['en_curso','cerrada'].includes(session.estado)&&<p className="notice"><Link to={`/instrumentos?plan_id=${session.plan_id}`}>Registrar facilidad por tarea (SEQ){session.estado==='cerrada'?' y cuestionario final SUS':''}</Link></p>}
           <ol style={{ paddingLeft: '20px', display: 'grid', gap: '8px' }}>
             {session.tareas.map((task) => (
               <li key={task.id} style={{ fontSize: '14px' }}>

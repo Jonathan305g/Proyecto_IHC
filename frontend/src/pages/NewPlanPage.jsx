@@ -321,7 +321,8 @@ export default function NewPlanPage() {
         <section className="form-panel" aria-labelledby="step1-heading">
           <h2 id="step1-heading">Paso 1: Datos generales</h2>
           <p className="field-hint">
-            Define la información fundamental de la evaluación de usabilidad y su alcance.
+            Completa los campos marcados con *. Identifica la interfaz, el objetivo y a quiénes
+            invitarás. Los participantes previstos se distinguen de las sesiones que registres después.
           </p>
 
           <label>
@@ -445,7 +446,8 @@ export default function NewPlanPage() {
               }}
             />
             <span className="field-hint">
-              Recomendación técnica: 5 a 8 participantes permiten detectar más del 80% de problemas de usabilidad.
+              Indica cuántas personas prevés invitar según el tiempo y los perfiles disponibles.
+              Este número no crea sesiones ni garantiza encontrar todos los problemas.
             </span>
             <FieldError id="error-numeroParticipantes" error={step1Errors.numeroParticipantes} />
           </label>
@@ -476,7 +478,8 @@ export default function NewPlanPage() {
         <section className="form-panel" aria-labelledby="step2-heading">
           <h2 id="step2-heading">Paso 2: Tareas y criterios</h2>
           <p className="field-hint">
-            Configura las actividades individuales que ejecutarán los participantes, asegurando consignas neutrales para no sesgar el comportamiento.
+            Define una actividad por tarea. La consigna es lo que leerá el participante; el resultado
+            esperado y el criterio de éxito ayudan al evaluador a registrar lo que ocurrió.
           </p>
 
           <div className="record-list">
@@ -557,11 +560,15 @@ export default function NewPlanPage() {
 
                       aria-invalid={Boolean(errs.consignaNeutral)}
 
-                      aria-describedby={errs.consignaNeutral ? `error-tarea-${index}-consignaNeutral` : undefined}
+                      aria-describedby={`ayuda-tarea-${index}-consigna ${errs.consignaNeutral ? `error-tarea-${index}-consignaNeutral` : ''}`}
                       onChange={(e) => editTask(index, 'consignaNeutral', e.target.value)}
                     />
                     <FieldError id={`error-tarea-${index}-consignaNeutral`} error={errs.consignaNeutral} />
                   </label>
+                  <p id={`ayuda-tarea-${index}-consigna`} className="field-hint">
+                    Expresa una necesidad sin indicar dónde pulsar. Ejemplo: “Necesitas una sala
+                    para cuatro personas mañana a las 10:00. Encuentra una opción disponible”.
+                  </p>
 
                   <div className="form-row">
                     <label>
@@ -573,10 +580,11 @@ export default function NewPlanPage() {
 
                         aria-invalid={Boolean(errs.resultadoEsperado)}
 
-                        aria-describedby={errs.resultadoEsperado ? `error-tarea-${index}-resultadoEsperado` : undefined}
+                        aria-describedby={`ayuda-tarea-${index}-resultado ${errs.resultadoEsperado ? `error-tarea-${index}-resultadoEsperado` : ''}`}
                         onChange={(e) => editTask(index, 'resultadoEsperado', e.target.value)}
                       />
                       <FieldError id={`error-tarea-${index}-resultadoEsperado`} error={errs.resultadoEsperado} />
+                      <span id={`ayuda-tarea-${index}-resultado`} className="field-hint">Estado final que esperas observar. Ejemplo: aparece una sala que cumple fecha, hora y capacidad.</span>
                     </label>
 
                     <label>
@@ -588,10 +596,11 @@ export default function NewPlanPage() {
 
                         aria-invalid={Boolean(errs.criterioExito)}
 
-                        aria-describedby={errs.criterioExito ? `error-tarea-${index}-criterioExito` : undefined}
+                        aria-describedby={`ayuda-tarea-${index}-criterio ${errs.criterioExito ? `error-tarea-${index}-criterioExito` : ''}`}
                         onChange={(e) => editTask(index, 'criterioExito', e.target.value)}
                       />
                       <FieldError id={`error-tarea-${index}-criterioExito`} error={errs.criterioExito} />
+                      <span id={`ayuda-tarea-${index}-criterio`} className="field-hint">Regla para decidir el resultado. Ejemplo: elige una sala con los tres requisitos correctos; registra por separado si necesitó ayuda.</span>
                     </label>
                   </div>
 
@@ -603,7 +612,7 @@ export default function NewPlanPage() {
 
                       aria-invalid={Boolean(errs.metrica)}
 
-                      aria-describedby={errs.metrica ? `error-tarea-${index}-metrica` : undefined}
+                      aria-describedby={`ayuda-tarea-${index}-metrica ${errs.metrica ? `error-tarea-${index}-metrica` : ''}`}
                       onChange={(e) => editTask(index, 'metrica', e.target.value)}
                     >
                       {METRICAS_SUGERIDAS.map((m) => (
@@ -614,6 +623,7 @@ export default function NewPlanPage() {
                     </select>
                     <FieldError id={`error-tarea-${index}-metrica`} error={errs.metrica} />
                   </label>
+                  <p id={`ayuda-tarea-${index}-metrica`} className="field-hint">Selecciona lo que observarás en esta tarea. Los tiempos, errores y resultados se registran al ejecutarla; SUS y SEQ se completan después en Cuestionarios.</p>
                 </div>
               )
             })}
