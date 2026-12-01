@@ -649,6 +649,19 @@ test('Evaluacion IA: multimodal, revision separada, ejecuciones acotadas y proto
         assert.equal((await f.api(`/planes/202/evaluaciones/${study}/prototipos/${x}`)).status, 404)
         const json = await f.api(`/planes/101/evaluaciones/${study}/prototipos/${x}/json`)
         assert.equal(json.body.especificacion.pantallas.length, 1)
+        const local = await req('prototipos/local', {
+          version: detail.version + 1,
+          solicitud_id: randomUUID(),
+          codigos: ['N02'],
+        })
+        assert.equal(local.status, 200)
+        assert.equal(local.body.modelo, 'local-ihc')
+        const lp = await f.api(
+          `/planes/101/evaluaciones/${study}/prototipos/${local.body.prototipo_id}`
+        )
+        assert.equal(lp.status, 200)
+        assert.ok(lp.body.html.includes('Mejoras de usabilidad e IHC aplicadas'))
+        assert.ok(lp.body.html.includes('N02'))
       }
     )
     await t.test(

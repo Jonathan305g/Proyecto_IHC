@@ -29,7 +29,10 @@ Conserva los datos existentes y aplica en orden:
 4. `../backend/migrations/20261101165559_pre_sprint3_indices_claves_foraneas.sql` (ocho índices para claves foráneas).
 5. `../backend/migrations/20261118000000_s3_07_ejecuciones_ia.sql` (diario, revisión y reservas de ejecución de IA).
 6. `../backend/migrations/20261127000000_s3_08_hallazgos_historias.sql` (revision humana, origen N:M, historias y orden persistente).
-7. `03_storage_supabase.sql` (bucket privado).
+7. `../backend/migrations/20261127174625_s4_02_producto_scrum.sql` (sprints del producto, historias seleccionadas, tareas y responsables).
+8. `../backend/migrations/20261127175551_s4_04_cierre_producto.sql` (review, retrospectiva y acuerdos).
+9. `../backend/migrations/20261130000000_evaluacion_integral.sql` (matrices, capturas, cuestionarios y propuestas visuales).
+10. `03_storage_supabase.sql` (bucket privado).
 
 Estas migraciones son repetibles. Ejecutar de nuevo un `CREATE TABLE IF NOT EXISTS` no actualiza las columnas de una tabla existente: para actualizar utiliza las migraciones. El backend no ejecuta DDL durante el arranque.
 

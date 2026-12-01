@@ -11,6 +11,7 @@ function Measures({ a, b, variacion }) {
 export default function ComparisonResults({ report }) {
  if (!report) return null
  return <section className="form-panel" aria-label="Resultado de comparación"><h2>Comparación de evaluaciones</h2>
+  <p>La variación de tasas se expresa en puntos porcentuales (pp): se resta la tasa A de la tasa B. Pasar de 50% a 60% representa +10 pp. Los tiempos se comparan en segundos.</p>
   {report.avisos.map((v, i) => <p role="status" className="notice" key={i}>{v}</p>)}
   {report.agregado && <section><h3>Agregado de tareas comparables</h3><Measures {...report.agregado} /></section>}
   {report.pares.map((pair, i) => <section key={i}><h3>#{pair.a.tarea_id} {pair.a.titulo} ↔ #{pair.b.tarea_id} {pair.b.titulo}</h3>{!pair.comparable && <p>Par excluido del agregado por falta de evaluaciones en uno o ambos lados.</p>}<Measures {...pair} /></section>)}

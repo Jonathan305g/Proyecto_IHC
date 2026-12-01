@@ -2,6 +2,7 @@ import { request } from './apiClient.js'
 const root = p => `/api/planes/${encodeURIComponent(p)}`
 const json = (method, body) => ({ method, body: JSON.stringify(body) })
 export const scrum = {
+ borradorIA: (p, s, b) => request(`${root(p)}/sprints-producto/${encodeURIComponent(s)}/borrador-ia`, json('POST', b)),
  listar: p => request(`${root(p)}/sprints-producto`),
  obtener: (p, s) => request(`${root(p)}/sprints-producto/${encodeURIComponent(s)}`),
  crear: (p, b) => request(`${root(p)}/sprints-producto`, json('POST', b)),

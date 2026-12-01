@@ -14,6 +14,7 @@ export const evaluation = {
   historia: (p, s, f, b) => request(`${path(p, s)}/filas/${f}/historia`, json('POST', b)),
   analizar: (p, s, b) => request(`${path(p, s)}/analizar`, json('POST', b)),
   generar: (p, s, b) => request(`${path(p, s)}/prototipos`, json('POST', b)),
+  generarLocal: (p, s, b) => request(`${path(p, s)}/prototipos/local`, json('POST', b)),
   prototipo: (p, s, x) => request(`${path(p, s)}/prototipos/${x}`),
   captura: (p, s, c) => request(`${path(p, s)}/capturas/${c}`),
   borrarCaptura: (p, s, c, b) => request(`${path(p, s)}/capturas/${c}`, json('DELETE', b)),

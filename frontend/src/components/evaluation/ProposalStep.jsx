@@ -31,15 +31,21 @@ export default function ProposalStep({ p, data, busy, run }) {
     key.current = crypto.randomUUID()
     setChecked((old) => (old.includes(code) ? old.filter((x) => x !== code) : [...old, code]))
   }
-  async function generate() {
+  async function generate(useLocal = false) {
     const r = await run(
       () =>
-        evaluation.generar(p, data.id, {
-          version: data.version,
-          solicitud_id: key.current,
-          privacidad_confirmada: privacy,
-          codigos: checked,
-        }),
+        useLocal
+          ? evaluation.generarLocal(p, data.id, {
+              version: data.version,
+              solicitud_id: key.current,
+              codigos: checked,
+            })
+          : evaluation.generar(p, data.id, {
+              version: data.version,
+              solicitud_id: key.current,
+              privacidad_confirmada: privacy,
+              codigos: checked,
+            }),
       'Propuesta visual guardada. Revisa el resultado y sus mejoras.'
     )
     if (r?.prototipo_id) {
@@ -92,13 +98,22 @@ export default function ProposalStep({ p, data, busy, run }) {
               Revisé las capturas, el contexto y las mejoras seleccionadas y confirmo que puedo
               enviarlos a Gemini.
             </label>
-            <button
-              className="button button-primary"
-              disabled={busy || !privacy || !checked.length}
-              onClick={generate}
-            >
-              {busy ? 'Construyendo propuesta…' : 'Generar interfaz mejorada'}
-            </button>
+            <div className="form-actions">
+              <button
+                className="button button-primary"
+                disabled={busy || !privacy || !checked.length}
+                onClick={() => generate(false)}
+              >
+                {busy ? 'Construyendo propuesta…' : 'Generar interfaz mejorada (IA)'}
+              </button>
+              <button
+                className="button button-outline"
+                disabled={busy || !checked.length}
+                onClick={() => generate(true)}
+              >
+                {busy ? 'Construyendo propuesta…' : 'Generar HTML base (sin IA)'}
+              </button>
+            </div>
             <p className="field-hint">
               Se guardará una nueva versión. Podrás evaluarla con otras sesiones y comparar sus
               resultados.
