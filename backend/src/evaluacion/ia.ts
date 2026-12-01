@@ -4,10 +4,10 @@ export interface ParteIA {
   text?: string
   inlineData?: { mimeType: string; data: string }
 }
-function esquemaRemoto(v: any): any {
+export function esquemaRemoto(v: any): any {
   if (Array.isArray(v)) return v.map(esquemaRemoto)
   if (!v || typeof v !== 'object') return v
-  return Object.fromEntries(
+  const result = Object.fromEntries(
     Object.entries(v)
       .filter(
         ([k]) =>
@@ -24,6 +24,18 @@ function esquemaRemoto(v: any): any {
       )
       .map(([k, x]) => [k, esquemaRemoto(x)])
   )
+  const limites = [
+    v.minLength !== undefined ? `Texto de al menos ${v.minLength} caracteres.` : '',
+    v.maxLength !== undefined ? `Texto de hasta ${v.maxLength} caracteres.` : '',
+    v.minItems !== undefined ? `Al menos ${v.minItems} elementos.` : '',
+    v.maxItems !== undefined ? `Hasta ${v.maxItems} elementos.` : '',
+    v.minimum !== undefined ? `Valor minimo ${v.minimum}.` : '',
+    v.maximum !== undefined ? `Valor maximo ${v.maximum}.` : '',
+    v.pattern ? `Patron requerido: ${v.pattern}.` : '',
+    v.uniqueItems ? 'Elementos sin repeticiones.' : '',
+  ].filter(Boolean)
+  if (limites.length) result.description = [v.description, ...limites].filter(Boolean).join(' ')
+  return result
 }
 @Injectable()
 export class EvaluacionIA {
