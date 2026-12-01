@@ -42,8 +42,9 @@ Rutas nuevas: `/sprints`, `/comparacion`, `/informes`. Las tablas `producto_*`
 gestionan sprints del producto y se mantienen separadas de las tareas academicas.
 Aplicar las migraciones S4 tras S3-08 usando `migrate-sprint4.cjs` como indica la
 guia de instalacion. `npm run verify:sprint4` comprueba la version integrada.
-Las sesiones con participantes y los ajustes derivados corresponden a S4-09/S4-10,
-que quedan fuera de esta entrega por decision del equipo.
+Los registros de S4-09 disponibles en `docs/sprint4` corresponden a la candidata
+`0.4.0-rc.1`. Su revisión por el equipo y la evaluación de la versión actual,
+incluidos SUS y repetición de tareas después de las mejoras, siguen siendo necesarias.
 
 ## Evaluación integral, capturas e interfaz mejorada
 
@@ -59,6 +60,14 @@ La candidata `0.5.0-rc.1` incorpora un recorrido guiado en `/evaluacion`: contex
 **Instalación adicional:** compilar y ejecutar `node --env-file=backend/.env backend/scripts/migrate-evaluation.cjs --apply`. La migración añade seis tablas y conserva los registros previos. La clave de Gemini permanece en el servidor.
 
 Consultar [instalación y recorrido](docs/evaluacion/INSTALACION_Y_USO.md), [catálogo y matriz de cobertura](docs/evaluacion/CATALOGO_Y_COBERTURA.md), [contratos](docs/evaluacion/ARQUITECTURA_Y_CONTRATOS.md) y [verificación](docs/evaluacion/VERIFICACION.md). La generación visual produce un prototipo para revisar; las sesiones con participantes y la comprobación de mejoras requieren recolección real.
+
+## Verificación de la entrega final
+
+Desde el tablero de un sprint se puede generar un **borrador del Sprint Backlog con Gemini**: historias de usuario, prioridades, criterios y tareas técnicas para revisión. El borrador se conserva separado de las historias comprometidas; cada tarea propuesta se revisa en el formulario antes de guardarla. Requiere la configuración privada de Gemini del servidor y confirmación de privacidad.
+
+El mismo tablero permite descargar el **Sprint Backlog en Markdown y PDF**, con las historias seleccionadas y sus tareas guardadas, también para historias manuales o procedentes de la matriz. Es una exportación distinta del informe de evaluaciones de `/informes`. Se comprueba la versión del sprint para evitar descargar un tablero obsoleto; la prioridad exportada es la vigente en el Product Backlog al descargar.
+
+Consultar [auditoría final](docs/AUDITORIA_FINAL_2026-11-30.md) para resultados, límites de verificación y recorrido de demostración.
 
 ## Instalacion local
 

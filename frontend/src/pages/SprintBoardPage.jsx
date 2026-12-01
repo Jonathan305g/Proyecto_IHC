@@ -6,6 +6,8 @@ import { ErrorState, LoadingState } from '../components/UiState.jsx'
 import useProductSprint from '../hooks/useProductSprint.js'
 import { ESTADOS_TAREA } from '../domain/scrum.js'
 import { scrum } from '../services/scrum.js'
+import { downloadFile } from '../services/reports.js'
+import SprintBacklogAssistant from '../components/SprintBacklogAssistant.jsx'
 
 function TaskCard({ task, story, members, disabled, active, onEdit, onMove, onRemove }) {
  const [editing, setEditing] = useState(false), [title, setTitle] = useState(task.titulo), [member, setMember] = useState(task.responsable_id)
@@ -27,6 +29,12 @@ export default function SprintBoardPage() {
  const { id } = useParams(), [params] = useSearchParams(), p = params.get('plan_id') || ''
  const vm = useProductSprint(p, id), s = vm.data, [title, setTitle] = useState(''), [history, setHistory] = useState(''), [member, setMember] = useState(''), [confirm, setConfirm] = useState(null), key = useRef(crypto.randomUUID())
  const [focusTask, setFocusTask] = useState(null)
+ const [downloading, setDownloading] = useState(false), [downloadError, setDownloadError] = useState(''), [downloadMessage, setDownloadMessage] = useState('')
+ async function download(format) {
+  setDownloading(true); setDownloadError(''); setDownloadMessage('')
+  try { const name = await downloadFile(`/api/planes/${encodeURIComponent(p)}/sprints-producto/${encodeURIComponent(id)}/exportar/${format}?version=${s.version}`, `sprint-backlog.${format === 'pdf' ? 'pdf' : 'md'}`); setDownloadMessage(`Descarga preparada: ${name}`) }
+  catch (e) { setDownloadError(e.message) } finally { setDownloading(false) }
+ }
  useEffect(() => { if (focusTask && !vm.busy) { document.getElementById(`sprint-task-state-${focusTask}`)?.focus(); setFocusTask(null) } }, [focusTask, vm.busy, s?.version])
  const historyId = history || s?.historias[0]?.id || '', memberId = member || vm.members.find(m => m.activo)?.id || ''
  async function add(e) {
@@ -39,15 +47,19 @@ export default function SprintBoardPage() {
   {vm.loading && <LoadingState label="Cargando tablero…" />}{vm.error && <ErrorState message={vm.error} onRetry={!vm.busy ? vm.reload : undefined} />}{vm.message && <p role="status" className="notice">{vm.message}</p>}
   {s && <>
    <section className="form-panel"><h2>{s.nombre} · {s.estado}</h2><p>{s.objetivo}</p>
+    <h3>Exportar Sprint Backlog</h3><p>Descarga las historias seleccionadas, sus criterios, prioridades vigentes y tareas técnicas guardadas.</p>
+    <div className="form-actions"><button className="button button-outline" disabled={vm.busy || downloading} onClick={() => download('markdown')}>Descargar Sprint Backlog Markdown</button><button className="button button-outline" disabled={vm.busy || downloading} onClick={() => download('pdf')}>Descargar Sprint Backlog PDF</button></div>
+    {downloading && <p role="status">Descargando Sprint Backlog…</p>}{downloadError && <ErrorState message={downloadError} />}{downloadMessage && <p role="status">{downloadMessage}</p>}
     <p>Puntos entregados: {s.avance.puntos_entregados} de {s.avance.puntos_seleccionados} · Pendientes: {s.avance.puntos_pendientes}</p>
     {s.avance.porcentaje_puntos != null && <label>Avance por puntos: {s.avance.porcentaje_puntos}%<progress max="100" value={s.avance.porcentaje_puntos} /></label>}
     <p>Tareas terminadas: {s.avance.tareas_terminadas} de {s.avance.tareas} · {s.avance.porcentaje_tareas ?? 'Sin tareas'}{s.avance.porcentaje_tareas != null && '%'}</p>
     <div className="form-actions"><button className="button button-outline" disabled={vm.busy} onClick={vm.reload}>Actualizar tablero</button>
      {s.estado === 'planificado' && <button className="button button-primary" disabled={vm.busy} onClick={() => setConfirm({ type: 'activate' })}>Activar sprint</button>}</div>
    </section>
+   <SprintBacklogAssistant key={`${p}/${id}`} planId={p} sprint={s} disabled={vm.busy} onGenerated={vm.reload} onUseTask={(h, t) => { setHistory(h); setTitle(t); key.current = crypto.randomUUID(); document.getElementById('new-sprint-task-title')?.focus() }} />
    {s.estado !== 'cerrado' && <section className="form-panel"><h2>Nueva tarea del sprint</h2><form onSubmit={add}><fieldset disabled={vm.busy || !s.historias.length} className="scrum-fieldset">
     <label>Historia de la tarea<select required value={historyId} onChange={e => setHistory(e.target.value)}>{s.historias.map(h => <option key={h.id} value={h.id}>#{h.id} · {h.titulo}</option>)}</select></label>
-    <label>Título de la nueva tarea<input required maxLength={240} value={title} onChange={e => setTitle(e.target.value)} /></label>
+    <label>Título de la nueva tarea<input id="new-sprint-task-title" required maxLength={240} value={title} onChange={e => setTitle(e.target.value)} /></label>
     <label>Responsable de la nueva tarea<select required value={memberId} onChange={e => setMember(e.target.value)}><option value="">Selecciona responsable</option>{vm.members.filter(m => m.activo).map(m => <option key={m.id} value={m.id}>{m.alias}</option>)}</select></label>
     <button className="button button-primary">Agregar tarea</button></fieldset></form></section>}
    <section className="scrum-board" aria-label="Columnas del tablero">{Object.entries(ESTADOS_TAREA).map(([state, label]) => <section className="scrum-column" key={state} aria-label={`Columna ${label}`}><h2>{label}</h2>

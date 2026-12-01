@@ -85,4 +85,13 @@ El borrado guarda una orden en `storage_deletions` antes de eliminar metadatos; 
 
 ## Pruebas
 
+### Sprint Backlog de la entrega final
+
+Rutas privadas bajo `/api/planes/:planId/sprints-producto/:sprintId`:
+
+- `POST /borrador-ia`: `{version, solicitud_id, historia_ids, privacidad_confirmada:true}`. UUID v4, de una a diez historias del sprint. Gemini propone títulos, historias de usuario, prioridades 1–5, criterios y hasta tres tareas técnicas por historia. El servidor valida formato, privacidad y origen, conserva las fuentes redactadas y el borrador en `producto_sprint_eventos`, y rechaza respuestas si cambia la versión. Repetir una solicitud completada devuelve el mismo borrador. No aprueba ni modifica historias o tareas. Un fallo requiere consultar el tablero y preparar expresamente otra solicitud. La reserva de concurrencia dura dos minutos; no hay reenvío automático.
+- `GET /exportar/markdown?version=N` y `GET /exportar/pdf?version=N`: descargan las historias seleccionadas, criterios, prioridad vigente del Product Backlog, responsables y tareas guardadas. Incluyen historias manuales y de matriz. Versión ausente: 400; versión obsoleta: 409; sprint de otro plan: 404. Respuestas `attachment`, `no-store`; Markdown limitado a 256 KiB y PDF con los límites del renderizador existente.
+
+El detalle del sprint expone el último `borrador_ia` completado, incluso cuando queda fuera de los 300 eventos recientes. Los borradores permanecen separados del compromiso. No se requieren dependencias ni migraciones nuevas para estas rutas; se reutilizan las tablas S4 y el transporte Gemini de evaluación integral.
+
 `npm test` incluye compilación, HTTP con servicios externos controlados y esquema/servicios contra PostgreSQL embebido. El ensayo contra Supabase real se describe en la guía de preparación y requiere la configuración del equipo.
