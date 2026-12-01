@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { privacyFromAnalysis } from '../../domain/revision.js'
 import { revision } from '../../services/revision.js'
 export default function PrivacyEditor({ planId, analysis, onSaved, disabled, onDirty, onBusy }) {
-  const [items, setItems] = useState(() => privacyFromAnalysis(analysis)), [checked, setChecked] = useState(false), [error, setError] = useState(''), [busy, setBusy] = useState(false)
+  const [items, setItems] = useState(() => privacyFromAnalysis(analysis)), [checked, setChecked] = useState(Boolean(analysis.revision_en)), [error, setError] = useState(''), [busy, setBusy] = useState(false)
   const change = (index, name, value) => { setChecked(false); onDirty(true); setItems(old => old.map((o, i) => i === index ? { ...o, [name]: value } : o)) }
   async function save(e) {
     e.preventDefault(); setBusy(true); onBusy(true); setError('')
@@ -12,6 +12,7 @@ export default function PrivacyEditor({ planId, analysis, onSaved, disabled, onD
   return <form className="review-privacy" onSubmit={save}>
     <h3>Revisión de privacidad antes de enviar</h3>
     <p>Retira nombres, contactos y datos personales del texto, título y criterio. Esta revisión no aprueba las propuestas posteriores.</p>
+    <p className="field-help-text">Revisa los {items.length} textos, marca la confirmación y pulsa Guardar revisión de privacidad. Después se habilitará Ejecutar análisis.</p>
     <fieldset disabled={disabled || busy}><legend>Textos que recibirá Gemini</legend>
       {items.map((o, index) => <section key={o.resultado_id} className="review-source">
         <strong>Resultado #{o.resultado_id}</strong>
@@ -22,6 +23,7 @@ export default function PrivacyEditor({ planId, analysis, onSaved, disabled, onD
       <label className="review-checkbox"><input type="checkbox" checked={checked} onChange={e => setChecked(e.target.checked)} />Confirmo que revisé la privacidad de todos estos textos.</label>
     </fieldset>
     {error && <p role="alert" className="notice notice-error">{error}</p>}
-    <button className="button button-outline" disabled={disabled || busy || !checked}>Guardar revisión de privacidad</button>
+    <button className="button button-outline" disabled={disabled || busy || !checked}>{busy?'Guardando revisión…':'Guardar revisión de privacidad'}</button>
+    {analysis.revision_en&&<p className="field-hint">La revisión ya está guardada. Si cambias un texto, vuelve a confirmarla y guardarla.</p>}
   </form>
 }
