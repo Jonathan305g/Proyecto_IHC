@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { DatabaseService } from '../database.service'
 import { dbError, id } from '../validation'
 import * as dto from './scrum.dto'
+import { exportarSprint } from './backlog-export'
 
 export type DB = Pick<DatabaseService, 'query'>
 const huella = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).digest('hex')
@@ -38,15 +39,17 @@ export class ScrumService {
   async incrementar(db: DB, s: string) { await db.query('UPDATE public.producto_sprints SET version=version+1 WHERE id=$1', [s]) }
   async detalle(db: DB, p: string, s: string) {
     const sprint = await this.sprint(db, p, s)
-    const historias = (await db.query(`SELECT sh.historia_id::text id,sh.titulo,sh.descripcion,sh.criterio_aceptacion,sh.puntos,sh.estado,
+    const historias = (await db.query(`SELECT sh.historia_id::text id,sh.titulo,sh.descripcion,sh.criterio_aceptacion,sh.puntos,sh.estado,h.prioridad,
       sh.responsable_id::text,r.alias responsable,sh.orden FROM public.producto_sprint_historias sh
+      JOIN public.historias h ON (h.id,h.plan_id)=(sh.historia_id,sh.plan_id)
       LEFT JOIN public.producto_responsables r ON r.id=sh.responsable_id WHERE sh.sprint_id=$1 ORDER BY sh.orden`, [s])).rows
     const tareas = (await db.query(`SELECT t.id::text,t.historia_id::text,t.titulo,t.estado,t.responsable_id::text,r.alias responsable
       FROM public.producto_sprint_tareas t LEFT JOIN public.producto_responsables r ON r.id=t.responsable_id WHERE t.sprint_id=$1 ORDER BY t.id`, [s])).rows
     const total = historias.reduce((n, h) => n + h.puntos, 0), entregados = historias.filter(h => h.estado === 'terminada').reduce((n, h) => n + h.puntos, 0)
     const terminadas = tareas.filter(t => t.estado === 'terminada').length
     const eventos = (await db.query('SELECT id::text,accion,detalle,registrado_en FROM public.producto_sprint_eventos WHERE sprint_id=$1 ORDER BY id DESC LIMIT 300', [s])).rows
-    return { ...sprint, id: s, plan_id: p, estado: sprint.estado, version: sprint.version, historias, tareas, eventos, avance: { puntos_seleccionados: total, capacidad_restante: sprint.capacidad - total,
+    const borradorIA = (await db.query("SELECT detalle FROM public.producto_sprint_eventos WHERE sprint_id=$1 AND accion='borrador_ia' AND detalle->>'estado'='completado' ORDER BY id DESC LIMIT 1", [s])).rows[0]?.detalle ?? null
+    return { ...sprint, id: s, plan_id: p, estado: sprint.estado, version: sprint.version, historias, tareas, eventos, borrador_ia: borradorIA, avance: { puntos_seleccionados: total, capacidad_restante: sprint.capacidad - total,
       puntos_entregados: entregados, puntos_pendientes: total - entregados, porcentaje_puntos: total ? Math.round(entregados / total * 10000) / 100 : null,
       tareas: tareas.length, tareas_terminadas: terminadas, porcentaje_tareas: tareas.length ? Math.round(terminadas / tareas.length * 10000) / 100 : null } }
   }
@@ -54,6 +57,9 @@ export class ScrumService {
     return this.transaccion(async db => { await this.plan(db, p); return (await db.query(`SELECT ${columnas} FROM public.producto_sprints WHERE plan_id=$1 ORDER BY fecha_inicio DESC,id DESC`, [p])).rows })
   }
   async obtener(p: string, s: string) { return this.transaccion(async db => { await this.plan(db, p); return this.detalle(db, p, s) }) }
+  async exportar(p: string, s: string, formato: string, version: string) {
+    return exportarSprint(await this.obtener(p, s), formato, version)
+  }
   async responsables(p: string) {
     return this.transaccion(async db => { await this.plan(db, p); return (await db.query('SELECT id::text,alias,activo,version FROM public.producto_responsables WHERE plan_id=$1 ORDER BY alias,id', [p])).rows })
   }
