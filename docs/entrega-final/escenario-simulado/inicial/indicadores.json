@@ -1,0 +1,225 @@
+{
+  "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+  "filtros": {
+    "desde": null,
+    "hasta": null,
+    "plan_id": "2",
+    "tarea_ids": null
+  },
+  "general": {
+    "esperados": 9,
+    "evaluados": 9,
+    "pendientes": 0,
+    "por_resultado": {
+      "con_ayuda": {
+        "tiempo": {
+          "n": 2,
+          "total_segundos": 127,
+          "promedio_segundos": 63.5
+        },
+        "errores": {
+          "n": 2,
+          "total": 3,
+          "promedio": 1.5
+        },
+        "cantidad": 2,
+        "porcentaje": 22.22
+      },
+      "sin_ayuda": {
+        "tiempo": {
+          "n": 6,
+          "total_segundos": 131,
+          "promedio_segundos": 21.83
+        },
+        "errores": {
+          "n": 6,
+          "total": 2,
+          "promedio": 0.33
+        },
+        "cantidad": 6,
+        "porcentaje": 66.67
+      },
+      "no_completado": {
+        "tiempo": {
+          "n": 1,
+          "total_segundos": 95,
+          "promedio_segundos": 95
+        },
+        "errores": {
+          "n": 1,
+          "total": 3,
+          "promedio": 3
+        },
+        "cantidad": 1,
+        "porcentaje": 11.11
+      }
+    },
+    "cobertura_porcentaje": 100
+  },
+  "version": "1.0",
+  "por_tarea": [
+    {
+      "codigo": "AT-01",
+      "titulo": "Ajustar apariencia",
+      "tarea_id": "4",
+      "esperados": 3,
+      "evaluados": 3,
+      "pendientes": 0,
+      "por_resultado": {
+        "con_ayuda": {
+          "tiempo": {
+            "n": 0,
+            "total_segundos": null,
+            "promedio_segundos": null
+          },
+          "errores": {
+            "n": 0,
+            "total": null,
+            "promedio": null
+          },
+          "cantidad": 0,
+          "porcentaje": 0
+        },
+        "sin_ayuda": {
+          "tiempo": {
+            "n": 3,
+            "total_segundos": 56,
+            "promedio_segundos": 18.67
+          },
+          "errores": {
+            "n": 3,
+            "total": 1,
+            "promedio": 0.33
+          },
+          "cantidad": 3,
+          "porcentaje": 100
+        },
+        "no_completado": {
+          "tiempo": {
+            "n": 0,
+            "total_segundos": null,
+            "promedio_segundos": null
+          },
+          "errores": {
+            "n": 0,
+            "total": null,
+            "promedio": null
+          },
+          "cantidad": 0,
+          "porcentaje": 0
+        }
+      },
+      "cobertura_porcentaje": 100
+    },
+    {
+      "codigo": "AT-02",
+      "titulo": "Comprobar visibilidad del dato de acceso",
+      "tarea_id": "5",
+      "esperados": 3,
+      "evaluados": 3,
+      "pendientes": 0,
+      "por_resultado": {
+        "con_ayuda": {
+          "tiempo": {
+            "n": 1,
+            "total_segundos": 52,
+            "promedio_segundos": 52
+          },
+          "errores": {
+            "n": 1,
+            "total": 1,
+            "promedio": 1
+          },
+          "cantidad": 1,
+          "porcentaje": 33.33
+        },
+        "sin_ayuda": {
+          "tiempo": {
+            "n": 1,
+            "total_segundos": 19,
+            "promedio_segundos": 19
+          },
+          "errores": {
+            "n": 1,
+            "total": 0,
+            "promedio": 0
+          },
+          "cantidad": 1,
+          "porcentaje": 33.33
+        },
+        "no_completado": {
+          "tiempo": {
+            "n": 1,
+            "total_segundos": 95,
+            "promedio_segundos": 95
+          },
+          "errores": {
+            "n": 1,
+            "total": 3,
+            "promedio": 3
+          },
+          "cantidad": 1,
+          "porcentaje": 33.33
+        }
+      },
+      "cobertura_porcentaje": 100
+    },
+    {
+      "codigo": "AT-03",
+      "titulo": "Reconocer información de acceso requerida",
+      "tarea_id": "6",
+      "esperados": 3,
+      "evaluados": 3,
+      "pendientes": 0,
+      "por_resultado": {
+        "con_ayuda": {
+          "tiempo": {
+            "n": 1,
+            "total_segundos": 75,
+            "promedio_segundos": 75
+          },
+          "errores": {
+            "n": 1,
+            "total": 2,
+            "promedio": 2
+          },
+          "cantidad": 1,
+          "porcentaje": 33.33
+        },
+        "sin_ayuda": {
+          "tiempo": {
+            "n": 2,
+            "total_segundos": 56,
+            "promedio_segundos": 28
+          },
+          "errores": {
+            "n": 2,
+            "total": 1,
+            "promedio": 0.5
+          },
+          "cantidad": 2,
+          "porcentaje": 66.67
+        },
+        "no_completado": {
+          "tiempo": {
+            "n": 0,
+            "total_segundos": null,
+            "promedio_segundos": null
+          },
+          "errores": {
+            "n": 0,
+            "total": null,
+            "promedio": null
+          },
+          "cantidad": 0,
+          "porcentaje": 0
+        }
+      },
+      "cobertura_porcentaje": 100
+    }
+  ],
+  "error_filtro": null,
+  "filtro_valido": true,
+  "sesiones_incluidas": 3,
+  "tareas_seleccionadas": 3
+}

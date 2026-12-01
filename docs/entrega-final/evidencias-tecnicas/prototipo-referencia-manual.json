@@ -1,0 +1,83 @@
+{
+  "procedencia": "Redacción técnica manual; NO Gemini; sin participantes",
+  "especificacion": {
+    "titulo": "AutoSolución: acceso guiado (referencia manual)",
+    "resumen": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Propuesta técnica manual; NO Gemini. No autentica ni recopila datos. Permite revisar navegación y validaciones con ejemplos ficticios.",
+    "acento": "azul",
+    "pantallas": [
+      {
+        "id": "acceso",
+        "titulo": "Acceso de referencia",
+        "descripcion": "Ambos campos son obligatorios. No introduzcas credenciales reales: esta pantalla usa un dato ficticio visible y no inicia sesión.",
+        "campos": [
+          {
+            "etiqueta": "Correo ficticio de demostración",
+            "tipo": "email",
+            "ayuda": "Usa un dominio de ejemplo sin datos de personas.",
+            "requerido": true,
+            "opciones": []
+          },
+          {
+            "etiqueta": "Dato ficticio de acceso (no una contraseña real)",
+            "tipo": "text",
+            "ayuda": "Escribe únicamente texto de ejemplo; este prototipo no representa una autenticación segura.",
+            "requerido": true,
+            "opciones": []
+          }
+        ],
+        "tarjetas": [
+          {
+            "titulo": "Foco visible",
+            "texto": "Los controles mantienen un contorno al navegar con teclado."
+          }
+        ],
+        "columnas": [],
+        "filas": [],
+        "accion": "Validar ejemplo local",
+        "confirmacion": "Ejemplo válido. Es una confirmación local; no se autenticó ninguna cuenta."
+      },
+      {
+        "id": "ayuda",
+        "titulo": "Ayuda de acceso",
+        "descripcion": "Referencia de diseño para revisar con el responsable del taller. No se inventa un servicio de recuperación.",
+        "campos": [],
+        "tarjetas": [
+          {
+            "titulo": "Revisar los datos",
+            "texto": "Comprueba el correo autorizado y si el dato se escribió como esperabas."
+          },
+          {
+            "titulo": "Solicitar orientación",
+            "texto": "El responsable debe proporcionar el canal oficial de soporte antes de publicar este diseño."
+          }
+        ],
+        "columnas": [],
+        "filas": [],
+        "accion": "Confirmar lectura local",
+        "confirmacion": "Instrucciones revisadas localmente. Vuelve a Acceso de referencia para continuar."
+      }
+    ],
+    "mejoras_aplicadas": [
+      {
+        "codigo": "A09",
+        "cambio": "Añadir un contorno visible con separación y contraste suficiente a los botones principales cuando reciben foco por teclado."
+      },
+      {
+        "codigo": "N10",
+        "cambio": "Ofrecer ayuda contextual para problemas de acceso e indicar el canal autorizado; diseñar recuperación de cuenta con el responsable del sistema."
+      },
+      {
+        "codigo": "N05",
+        "cambio": "Explicar antes del envío que ambos campos son obligatorios y declarar esa condición en el control, conservando los mensajes existentes y el foco al primer error."
+      },
+      {
+        "codigo": "A11",
+        "cambio": "Explicar antes del envío que ambos campos son obligatorios y declarar esa condición en el control, conservando los mensajes existentes y el foco al primer error."
+      },
+      {
+        "codigo": "D03",
+        "cambio": "Explicar antes del envío que ambos campos son obligatorios y declarar esa condición en el control, conservando los mensajes existentes y el foco al primer error."
+      }
+    ]
+  }
+}

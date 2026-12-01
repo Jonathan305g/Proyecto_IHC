@@ -1,0 +1,586 @@
+{
+  "fecha": "2026-12-01T04:13:05.967Z",
+  "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+  "rama": "test/ihc-evaluacion-final-autosolucion",
+  "base_git": "339bf5da3c3ef32f73e656ade215b116c26d2e11",
+  "node": "v22.23.5",
+  "verificacion": "aprobado",
+  "regresion": {
+    "backend": 241,
+    "frontend": 44,
+    "chromium": 37
+  },
+  "pdfs_abiertos": 11,
+  "archivos_texto_revisados": 52,
+  "revision_privacidad": "Patrones de secretos y codificación comprobados; capturas públicas o locales ficticias revisadas visualmente. No se incluyen sesiones de autenticación, BD ni logs temporales.",
+  "limites": "Gemini real no ejecutado; sin participantes reales; PDFs institucionales originales ausentes; incidencias del motor Chromium completo y resultados axe incompletos descritos en el registro.",
+  "archivos": [
+    {
+      "archivo": "README.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 10036,
+      "sha256": "495a055a526c437cba314584b2cc87d7282de62fb64e26a1ad561ab0207aa03b",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/README.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 8285,
+      "sha256": "9b8def134ce3300168ed1034801fc0565722e960dd81394c7fa14881358dae61",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/README.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 3349,
+      "sha256": "6750d121863ccefbd82fcc1f2d403a1305dccef488c56c0de8e4214cc0a30447",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/analisis-ia-modo-demo.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 2851,
+      "sha256": "b171c0840414053a8909cc6c35eb3c596fa56b5892ed65f4fd371ae98b83e446",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/borrador-sprint-backlog-manual.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 2794,
+      "sha256": "eb2e8cb92b24d84be4ef1e0bf5faa7186090f3bb76ef687a1e80fa9c1e4df8e4",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/capturas/D-01-planes-separados.png",
+      "normalizacion": "bytes originales",
+      "bytes": 86712,
+      "sha256": "baef07e0a634ef06a2bbf0b9f6ece0e95b8587378168a33962bec2587feb2fac",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/capturas/D-02-dashboard-antes-contraste.png",
+      "normalizacion": "bytes originales",
+      "bytes": 288171,
+      "sha256": "6a3c2476381117ea9df21087175a887ff617ce1321497fa5512aaa0b02315f4b",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/capturas/D-02-dashboard-inicial.png",
+      "normalizacion": "bytes originales",
+      "bytes": 288533,
+      "sha256": "a6ae732e7329893ed06bf2023669528375f83c3e4c00917d11317d7d24cbe748",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/capturas/D-03-sus-seq.png",
+      "normalizacion": "bytes originales",
+      "bytes": 174880,
+      "sha256": "84d37a4def84d3f7251bd47b6a65fa2279597611673200734d5da5e699f9addd",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/capturas/D-04-matriz-simulada.png",
+      "normalizacion": "bytes originales",
+      "bytes": 252661,
+      "sha256": "aabb1b34d862093cd115cfe87596009fb38153a520859cdef0f50502189860fe",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/capturas/D-05-comparacion.png",
+      "normalizacion": "bytes originales",
+      "bytes": 256951,
+      "sha256": "0a9f41beadb407fd86afa54896c6f15ce26ee85ecaff6b91328bbd2c706d4fc5",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/capturas/D-07-review-retrospectiva.png",
+      "normalizacion": "bytes originales",
+      "bytes": 195088,
+      "sha256": "84848373e4331e223274156f95c139c865fadc0ce9fbdc6f5879bc7ef32e6bbf",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/capturas/D-08-cuestionarios-movil.png",
+      "normalizacion": "bytes originales",
+      "bytes": 150653,
+      "sha256": "1390ab64154dc067a17341d83301770f92fde0f47e94562b5187517c407b187f",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/capturas/D-09-comparacion-graficos.png",
+      "normalizacion": "bytes originales",
+      "bytes": 216328,
+      "sha256": "cd49a488d2912e2e81524bc21df68c0b5ecffa2541c386a8e75f5ac65209a891",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/comparacion-calculada.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 1213,
+      "sha256": "ec41a9a0feac43f7b2db2cd09568cb249015aa9de311db3a4c068d08d36fb021",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/comparacion-dashboard.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 12883,
+      "sha256": "94c126f103979ebb65c14236e819f5e04e927cfd6dee024e857719b5d54b8826",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/comparacion-y-graficos.html",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 9234,
+      "sha256": "5667238a0ddbe00613e567fefcf199c8595a5fcbc2df097cfbadf3639e78da88",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/comparacion-y-graficos.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 61155,
+      "sha256": "6f0af55d94c9a03edd45a3f710ee6032454991899c180d2ce016576f14b270bc",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/datos-sinteticos.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 16920,
+      "sha256": "75302a07fc94022d1dd5d7085b9e9e2fc64adb48142b9a196820f6fa02746371",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/informe-dashboard.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 6271,
+      "sha256": "7dc045f301617696af2bbe1098b89175882ea41580fbb354313a2d2bf0952b35",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/informe-dashboard.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 33031,
+      "sha256": "5f02e10aefe17743231bf24847e2d80c8ca2f52a4d7bb18c6b2f7b219e31e44b",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/inicial/cuestionarios.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 3361,
+      "sha256": "8daed413d21fd5808cb738797129862af28ea13bc0163399139410f1b7f4d695",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/inicial/indicadores.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 5067,
+      "sha256": "0c51f4fd2b17ff589f3aec36bdc2730d6f2209c9e8634f238e99e6c19afdf9a4",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/inicial/matriz-dashboard.csv",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 24243,
+      "sha256": "bb488e2bb390720e7910a50d656e101b2ad8e669b9e1f04c74da89edb71118b7",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/inicial/matriz-dashboard.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 47957,
+      "sha256": "624b4ed00825191662bc213a001c1b8dda42b7b098eee0b2afd92d87cfc43e83",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/inicial/matriz-dashboard.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 68637,
+      "sha256": "4190926d26595146b41e387120048bf391ec6b048b4de701f26548064696aeb5",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/perfiles-ficticios.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 899,
+      "sha256": "be6799f14a127f07b0583fe67149b1203c2b3c3241eae030e8e567584bb39395",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/posterior/cuestionarios.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 3366,
+      "sha256": "b8250fa500b90e4d0065ed7991f51b1c119ee73fd46c98191075c5fbbc26f0d6",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/posterior/indicadores.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 5084,
+      "sha256": "2cded5a4a181396ebc36bac170f8d64faf8919029bf2c7dec518e61f7bd97878",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/posterior/matriz-dashboard.csv",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 25584,
+      "sha256": "e3f5d9bcfd8931130db8379fff38306e1476afa50f51b5ef16e42a790f7c75b1",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/posterior/matriz-dashboard.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 49320,
+      "sha256": "564d0c28d142e4550e114814c1de3610296ec2ce70594f6011bacd0077021c85",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/posterior/matriz-dashboard.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 71497,
+      "sha256": "fb65cbd5430d76520743825d1ccfef7636da51e7a431a11a267c1fdbbe42cc03",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/product-backlog.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 2848,
+      "sha256": "0faab8127aac6e7cf856efc48381d936b9235d81e8ba6e076a7c308f0139d8ac",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/product-backlog.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 1957,
+      "sha256": "848579a14656afd5ec46281460f436bbc0c641627eabb6d77fd52415ef8f2b55",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/product-backlog.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 20613,
+      "sha256": "9f1df8f727a44988ffd4e52c30dff36a4ddaf23abbbb01d08612a1cfe78f8bfc",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/resultados-sinteticos.csv",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 6717,
+      "sha256": "2b25010c11811ac397f829c4558bd9fd606a836a78915a8dcf6df822bf480b4e",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/sprint-backlog.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 3004,
+      "sha256": "54a052a137ff4df88d42d4a09f216cd9158eee32c65f8a29c4c8a6cb3342deae",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/escenario-simulado/sprint-backlog.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 25281,
+      "sha256": "dd3894db3d60074bfb3e6355768537279020d5f960c7fb4ae8c4e7b38986dc42",
+      "origen": "sintético identificado"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/README.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 4133,
+      "sha256": "abf026c65c452c4ef974e70fced459d0b2a299aff6d9e0f04a5bea0330ff0b80",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/borrador-sprint-backlog-manual.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 1987,
+      "sha256": "b36121986fb45f7119afd32d8110546e7564820858ea95b5a22c225ebc71a415",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/capturas/AS-01-login-escritorio.png",
+      "normalizacion": "bytes originales",
+      "bytes": 45926,
+      "sha256": "5937be78cf899ba890e331390bd99528d519c89476618b8efd8b2bfb711c46c1",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/capturas/AS-02-login-oscuro.png",
+      "normalizacion": "bytes originales",
+      "bytes": 348669,
+      "sha256": "c8ef4437e41648c16f0166ed5b3776be9645fc80af4518577ff595e59730f098",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/capturas/AS-03-control-contrasena.png",
+      "normalizacion": "bytes originales",
+      "bytes": 46792,
+      "sha256": "176f86f2b10ede40551fc869bf0346085f1c702207f6d8085396ab0cb5aa314a",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/capturas/AS-04-validacion-vacia.png",
+      "normalizacion": "bytes originales",
+      "bytes": 49121,
+      "sha256": "81216a002a3c7b9b3c1f1e6c7648e194d16ab58253a7e7315cbe0a8976fb2a06",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/capturas/AS-05-foco-teclado.png",
+      "normalizacion": "bytes originales",
+      "bytes": 47607,
+      "sha256": "665a03818178bf8af04b063ea735cb77a27614f09bd8d1bcd2f001a28b195a8f",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/capturas/AS-06-login-movil.png",
+      "normalizacion": "bytes originales",
+      "bytes": 35304,
+      "sha256": "d3c714fc96a2165fb79eafa1adb2e3a452e3e797271aed33ed182142e0eb369a",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/capturas/D-06-sprint-tecnico.png",
+      "normalizacion": "bytes originales",
+      "bytes": 345737,
+      "sha256": "e2af3dbb1f28048983ed65a497591483251b5f50b5147bf5917c1f7159e4a471",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/capturas/P-01-prototipo-manual-escritorio.png",
+      "normalizacion": "bytes originales",
+      "bytes": 69599,
+      "sha256": "1f034c32dd73f66e2dfbcdc28bd42a472470333835a898f7d5c4557f852b8d78",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/capturas/P-02-prototipo-manual-movil.png",
+      "normalizacion": "bytes originales",
+      "bytes": 60727,
+      "sha256": "5b6e8eb666ed14e3f436fe77fec3028cd9ec19d84f251bbff7f0778769ad45ce",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/comparacion-tecnica-prototipo.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 718,
+      "sha256": "391bb56bee1300658fcfcd94bfd4893e7fc5807c6ebfd6ed4a0ca681658c07a8",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/defectos-dashboard-antes.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 29561,
+      "sha256": "9e40d8fc5008b2521a6de7c2549e73d6075211f3d07bc7bcb3df15432ac01262",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/estado-gemini.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 468,
+      "sha256": "bb9b44cfd4d15e3804b1631f784242492b483de99000385bb05fef7480ab9211",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/informe-inspeccion.html",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 24567,
+      "sha256": "ae7af6f39c3930e0c51db2f4d09a14130ac26f2376f2ded457f411ba6aba4a8b",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/informe-inspeccion.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 507436,
+      "sha256": "36355dcdd4255875f182c564cd741ec350403c1966d9e018ffde741ebd599d33",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/inspeccion-autosolucion.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 10657,
+      "sha256": "deb63de9ac7dae700633fc9dfd761316f6057659af5f706109dba633e6fca2a0",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/matrices-inspeccion.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 54696,
+      "sha256": "1c2bde0ddc3f7b0ed0b80c2acde57ebaee878ab643870596118caff54c3a8595",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/matriz-dashboard.csv",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 20064,
+      "sha256": "a6f36dba8fb7c1af8e25c76c9f0a47ce1e55e8556b4e608616e645f930e4c1da",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/matriz-dashboard.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 44709,
+      "sha256": "506f7cc93a71480ed08fbbdb554c4323ab74bfe6d9c86f1a35ee564e2f9e7aca",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/matriz-dashboard.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 74533,
+      "sha256": "ba67030db5b06eb1f65d36726616e7f5bd44fa19e9bb0dd6a524a616e6300a7b",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/matriz-trazabilidad.csv",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 1523,
+      "sha256": "49bd224a376cd8da0565e8fc9e8a14e99015ab97470c85d385cdf871f97e9c44",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/product-backlog.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 2226,
+      "sha256": "bc78b0b38eaecbf9d0254e34086c265475a89962ebf7cfc1b3aeeac0788cbde8",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/product-backlog.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 22946,
+      "sha256": "c3e4ef19c664aa99def444946180f86dec56279b4e82906a105b71dad2c5b969",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/prototipo-referencia-manual.html",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 6188,
+      "sha256": "d7db9052e42e82fbea338e2f1f1427ee6b3dfaf045ad34c40f8ca8a09e02cf11",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/prototipo-referencia-manual.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 3599,
+      "sha256": "a757b331bb53af30d41e4a12427129686b9520a44086047af55258d6be8bb6cd",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/pruebas-software.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 1025,
+      "sha256": "346879db1b6694914c3eefaf2868c027c3fea6ece4ab886c1c4d47d83d128d17",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/recorrido-dashboard.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 3311,
+      "sha256": "db4adb8e59edcb548102a5d9aac20ff686eed00484a3029df92c028f1e03d717",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/sprint-backlog.md",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 3739,
+      "sha256": "90edd61991bb7b3e39f4654a68d20ecaa12af0fbb91526d3f33d2f0462745d0e",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/sprint-backlog.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 26451,
+      "sha256": "d2b337417511dfaffc6b4601684453eb68d131f83cb5b0f62ba0667f02151790",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/evidencias-tecnicas/verificacion-entregables.json",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 7418,
+      "sha256": "1b09dd013870b1eb09a52482a829da60b25feaa1e174372fcc85a5a5ad3f9759",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "docs/entrega-final/informe-complementario.html",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 14565,
+      "sha256": "f28f7f7999222f026ac5b0324a0ada25eb567d653f577098b5db8b39c9977abc",
+      "origen": "informe mixto con orígenes identificados"
+    },
+    {
+      "archivo": "docs/entrega-final/informe-complementario.pdf",
+      "normalizacion": "bytes originales",
+      "bytes": 71868,
+      "sha256": "f733dbf67903986c963d01605163e84469750f9b696c95d1380e2ccec8953f76",
+      "origen": "informe mixto con orígenes identificados"
+    },
+    {
+      "archivo": "frontend/src/domain/indicadores.js",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 12193,
+      "sha256": "28a924f01e4c7f788976f826cd12fc0bce61aabb4b3bd6303acc4cd9fcefbf7e",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "scripts/entrega-final/common.cjs",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 2640,
+      "sha256": "21615e2bc13c345bd6cb3f245048b9c92a20acfea9d1364e53aaa554e2a13568",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "scripts/entrega-final/datos-sinteticos.cjs",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 3451,
+      "sha256": "2530aec1af12d8c07a1df419a53ca679c10b2effa51f254c4ef0978a1485c14c",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "scripts/entrega-final/demo-autosolucion.cjs",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 24297,
+      "sha256": "a40cfea780152b63771250e8d18bd8b43c421619e695d437aba6a422e3efa02d",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "scripts/entrega-final/inspeccionar-autosolucion.cjs",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 9556,
+      "sha256": "17f16cd58df75625fb11a4249a8393c478d59dd2434513d6ad5804bfbc55f14c",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "scripts/entrega-final/matrices.cjs",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 8515,
+      "sha256": "b03aa6eb447320326d2fea28cb19e6bcd22364ed4f9b32e137f72381478aca2e",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "scripts/entrega-final/preparar-informes.cjs",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 17025,
+      "sha256": "f6bf8202b86d9addeeb9972fc83ad99c7370e3af2c1cdb0bcbd32959c889c33f",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "scripts/entrega-final/sellar-entrega.cjs",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 3395,
+      "sha256": "b8bd0b56b30899610c8a4e824fa805a4bade850639bc46351adf90d5f8fe1be7",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "scripts/entrega-final/verificar-entregables.cjs",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 16162,
+      "sha256": "4b83750527e9ad72c9401e579c58719df1e172f2d128aa401e37bc8453b57be4",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    },
+    {
+      "archivo": "scripts/entrega-final/vite-demo.config.mjs",
+      "normalizacion": "UTF-8 con saltos LF; independiente de autocrlf",
+      "bytes": 1625,
+      "sha256": "3e15cca9cbb0ebc85507111d5b00a72ddbe01a9851370217d1e17b3ba44887f3",
+      "origen": "código, documentación o evidencia técnica; consultar alcance individual"
+    }
+  ]
+}

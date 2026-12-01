@@ -1,0 +1,330 @@
+{
+  "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+  "tareas": [
+    {
+      "codigo": "AT-01",
+      "titulo": "Ajustar apariencia",
+      "consigna": "Necesitas leer la pantalla en un ambiente oscuro. Ajusta su apariencia y después recupera la presentación inicial.",
+      "criterio": "Cambia a modo oscuro, identifica el estado y restaura modo claro.",
+      "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales."
+    },
+    {
+      "codigo": "AT-02",
+      "titulo": "Comprobar visibilidad del dato de acceso",
+      "consigna": "Antes de continuar, necesitas revisar visualmente el dato de acceso oculto y después volver a protegerlo. Encuentra cómo hacerlo sin enviar el formulario.",
+      "criterio": "El campo alterna password/text y vuelve a password sin enviar datos.",
+      "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales."
+    },
+    {
+      "codigo": "AT-03",
+      "titulo": "Reconocer información de acceso requerida",
+      "consigna": "Aún no tienes los datos de acceso. Intenta continuar e identifica qué información debes completar.",
+      "criterio": "El formulario no envía datos vacíos y comunica qué campo obligatorio falta.",
+      "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales."
+    }
+  ],
+  "escenarios": [
+    {
+      "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+      "fase": "inicial",
+      "construccion": "Valores elegidos de forma determinista para demostrar cálculos y estados. No proceden de cronometraje humano ni predicción de resultados.",
+      "sesiones": [
+        {
+          "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+          "participante": "SIM-P01",
+          "perfil": "Principiante ficticio; poca familiaridad con controles de iconos",
+          "consentimiento": "Bandera técnica simulada; no hay consentimiento humano ni documento firmado.",
+          "sus_respuestas": [
+            3,
+            4,
+            3,
+            4,
+            3,
+            4,
+            3,
+            4,
+            3,
+            4
+          ],
+          "sus_puntuacion": 37.5,
+          "resultados": [
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-01",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 28,
+              "errores_simulados": 1,
+              "seq_sintetico": 4,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P01: necesita revisar la etiqueta y corregir un intento en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-02",
+              "resultado": "no_completado",
+              "tiempo_humano_hipotetico_segundos": 95,
+              "errores_simulados": 3,
+              "seq_sintetico": 2,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P01: no identifica el control en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-03",
+              "resultado": "con_ayuda",
+              "tiempo_humano_hipotetico_segundos": 75,
+              "errores_simulados": 2,
+              "seq_sintetico": 3,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P01: necesita revisar la etiqueta y corregir un intento en el escenario propuesto."
+            }
+          ]
+        },
+        {
+          "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+          "participante": "SIM-P02",
+          "perfil": "Experiencia intermedia ficticia; usa formularios ocasionalmente",
+          "consentimiento": "Bandera técnica simulada; no hay consentimiento humano ni documento firmado.",
+          "sus_respuestas": [
+            4,
+            3,
+            4,
+            3,
+            4,
+            3,
+            4,
+            3,
+            4,
+            3
+          ],
+          "sus_puntuacion": 62.5,
+          "resultados": [
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-01",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 18,
+              "errores_simulados": 0,
+              "seq_sintetico": 6,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P02: completa la tarea en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-02",
+              "resultado": "con_ayuda",
+              "tiempo_humano_hipotetico_segundos": 52,
+              "errores_simulados": 1,
+              "seq_sintetico": 4,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P02: necesita revisar la etiqueta y corregir un intento en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-03",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 34,
+              "errores_simulados": 1,
+              "seq_sintetico": 5,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P02: necesita revisar la etiqueta y corregir un intento en el escenario propuesto."
+            }
+          ]
+        },
+        {
+          "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+          "participante": "SIM-P03",
+          "perfil": "Experimentado ficticio; conoce formularios y navegación por teclado",
+          "consentimiento": "Bandera técnica simulada; no hay consentimiento humano ni documento firmado.",
+          "sus_respuestas": [
+            4,
+            2,
+            4,
+            2,
+            4,
+            2,
+            4,
+            2,
+            4,
+            2
+          ],
+          "sus_puntuacion": 75,
+          "resultados": [
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-01",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 10,
+              "errores_simulados": 0,
+              "seq_sintetico": 7,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P03: completa la tarea en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-02",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 19,
+              "errores_simulados": 0,
+              "seq_sintetico": 6,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P03: completa la tarea en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-03",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 22,
+              "errores_simulados": 0,
+              "seq_sintetico": 6,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P03: completa la tarea en el escenario propuesto."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+      "fase": "posterior",
+      "construccion": "Valores elegidos de forma determinista para demostrar cálculos y estados. No proceden de cronometraje humano ni predicción de resultados.",
+      "sesiones": [
+        {
+          "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+          "participante": "SIM-P01",
+          "perfil": "Principiante ficticio; poca familiaridad con controles de iconos",
+          "consentimiento": "Bandera técnica simulada; no hay consentimiento humano ni documento firmado.",
+          "sus_respuestas": [
+            4,
+            2,
+            4,
+            2,
+            4,
+            2,
+            4,
+            2,
+            4,
+            2
+          ],
+          "sus_puntuacion": 75,
+          "resultados": [
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-01",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 16,
+              "errores_simulados": 0,
+              "seq_sintetico": 6,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P01: completa la tarea en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-02",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 35,
+              "errores_simulados": 1,
+              "seq_sintetico": 5,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P01: necesita revisar la etiqueta y corregir un intento en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-03",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 26,
+              "errores_simulados": 0,
+              "seq_sintetico": 6,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P01: completa la tarea en el escenario propuesto."
+            }
+          ]
+        },
+        {
+          "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+          "participante": "SIM-P02",
+          "perfil": "Experiencia intermedia ficticia; usa formularios ocasionalmente",
+          "consentimiento": "Bandera técnica simulada; no hay consentimiento humano ni documento firmado.",
+          "sus_respuestas": [
+            5,
+            2,
+            4,
+            1,
+            4,
+            2,
+            5,
+            1,
+            4,
+            2
+          ],
+          "sus_puntuacion": 85,
+          "resultados": [
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-01",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 12,
+              "errores_simulados": 0,
+              "seq_sintetico": 7,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P02: completa la tarea en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-02",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 20,
+              "errores_simulados": 0,
+              "seq_sintetico": 6,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P02: completa la tarea en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-03",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 18,
+              "errores_simulados": 0,
+              "seq_sintetico": 6,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P02: completa la tarea en el escenario propuesto."
+            }
+          ]
+        },
+        {
+          "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+          "participante": "SIM-P03",
+          "perfil": "Experimentado ficticio; conoce formularios y navegación por teclado",
+          "consentimiento": "Bandera técnica simulada; no hay consentimiento humano ni documento firmado.",
+          "sus_respuestas": [
+            5,
+            1,
+            5,
+            1,
+            5,
+            1,
+            5,
+            1,
+            5,
+            1
+          ],
+          "sus_puntuacion": 100,
+          "resultados": [
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-01",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 8,
+              "errores_simulados": 0,
+              "seq_sintetico": 7,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P03: completa la tarea en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-02",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 14,
+              "errores_simulados": 0,
+              "seq_sintetico": 7,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P03: completa la tarea en el escenario propuesto."
+            },
+            {
+              "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+              "tarea_codigo": "AT-03",
+              "resultado": "sin_ayuda",
+              "tiempo_humano_hipotetico_segundos": 12,
+              "errores_simulados": 0,
+              "seq_sintetico": 7,
+              "observacion": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P03: completa la tarea en el escenario propuesto."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

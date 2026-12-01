@@ -1,0 +1,34 @@
+{
+  "fecha": "2026-12-01T03:56:01.103Z",
+  "base_git": "339bf5da3c3ef32f73e656ade215b116c26d2e11",
+  "arbol_git": "90a44666b6b15d4641e89347cfac32f3f7555c5f",
+  "cambios_locales": true,
+  "archivo_corregido": "frontend/src/domain/indicadores.js",
+  "sha256_archivo_corregido": "1c8d897b2c04d0c31752a3f9aee138d086e9af8c30e12680f48ed157e1ae8cd4",
+  "comando": "npm run verify:sprint4",
+  "node": "v22.23.5",
+  "comprobaciones": [
+    {
+      "nombre": "Pruebas de backend y frontend",
+      "estado": "aprobado",
+      "codigo": 0
+    },
+    {
+      "nombre": "Compilacion",
+      "estado": "aprobado",
+      "codigo": 0
+    },
+    {
+      "nombre": "Navegador Chromium",
+      "estado": "aprobado",
+      "codigo": 0
+    }
+  ],
+  "resultado": "aprobado",
+  "conteos": {
+    "backend": 241,
+    "frontend": 44,
+    "chromium": 37
+  },
+  "nota": "Regresión con la corrección local de contraste presente; hash del archivo incluido. PGlite, API/Auth y transporte de IA controlados; no participantes ni llamadas a Gemini real."
+}

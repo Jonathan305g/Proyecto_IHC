@@ -1,0 +1,61 @@
+{
+  "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+  "plan_id": "2",
+  "version_orden": 4,
+  "historias": [
+    {
+      "id": "4",
+      "plan_id": "2",
+      "hallazgo_id": null,
+      "codigo": null,
+      "titulo": "ESCENARIO SIMULADO — Mejorar A09 en el ejemplo académico",
+      "descripcion": "Origen: evaluación #2, criterio A09.\nESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Escenario hipotético de dificultades de acceso y orientación.\n\nMejora: Revisar foco, instrucciones y ayuda contextual del escenario.",
+      "criterio_aceptacion": "Verificar foco visible y explicación de campos en un prototipo antes de una evaluación humana real.",
+      "prioridad": 1,
+      "puntos": 2,
+      "estado": "terminada",
+      "orden": 1,
+      "version": 9,
+      "creada_en": "2026-12-01T03:47:14.382Z",
+      "actualizada_en": "2026-12-01T03:47:14.760Z",
+      "hallazgo_resumen": null,
+      "origen": "manual"
+    },
+    {
+      "id": "5",
+      "plan_id": "2",
+      "hallazgo_id": null,
+      "codigo": null,
+      "titulo": "ESCENARIO SIMULADO — Mejorar N10 en el ejemplo académico",
+      "descripcion": "Origen: evaluación #2, criterio N10.\nESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Escenario hipotético de dificultades de acceso y orientación.\n\nMejora: Revisar foco, instrucciones y ayuda contextual del escenario.",
+      "criterio_aceptacion": "Verificar foco visible y explicación de campos en un prototipo antes de una evaluación humana real.",
+      "prioridad": 2,
+      "puntos": 2,
+      "estado": "pendiente",
+      "orden": 2,
+      "version": 3,
+      "creada_en": "2026-12-01T03:47:14.423Z",
+      "actualizada_en": "2026-12-01T03:47:14.590Z",
+      "hallazgo_resumen": null,
+      "origen": "manual"
+    },
+    {
+      "id": "6",
+      "plan_id": "2",
+      "hallazgo_id": null,
+      "codigo": null,
+      "titulo": "ESCENARIO SIMULADO — Mejorar A11 en el ejemplo académico",
+      "descripcion": "Origen: evaluación #2, criterio A11.\nESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Escenario hipotético de dificultades de acceso y orientación.\n\nMejora: Revisar foco, instrucciones y ayuda contextual del escenario.",
+      "criterio_aceptacion": "Verificar foco visible y explicación de campos en un prototipo antes de una evaluación humana real.",
+      "prioridad": 2,
+      "puntos": 2,
+      "estado": "pendiente",
+      "orden": 3,
+      "version": 3,
+      "creada_en": "2026-12-01T03:47:14.461Z",
+      "actualizada_en": "2026-12-01T03:47:14.631Z",
+      "hallazgo_resumen": null,
+      "origen": "manual"
+    }
+  ]
+}

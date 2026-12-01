@@ -1,0 +1,212 @@
+{
+  "fecha": "2026-12-01T04:11:26.038Z",
+  "base_git": "339bf5da3c3ef32f73e656ade215b116c26d2e11",
+  "alcance": "Dashboard real con NestJS/PGlite aislado; identidad local de demostración; prototipo manual; PDFs abiertos en Chromium.",
+  "comprobaciones": [
+    {
+      "nombre": "Planes separados y metadatos de tres perfiles ficticios",
+      "estado": "aprobado",
+      "detalle": "Dos planes sintéticos y un plan técnico sin participantes."
+    },
+    {
+      "nombre": "Dashboard sintético inicial: métricas, gráficos y recarga",
+      "estado": "aprobado",
+      "detalle": "9 resultados; métricas recuperadas de PostgreSQL local, sin mocks de API."
+    },
+    {
+      "nombre": "SUS y SEQ sintéticos persistidos por sesión",
+      "estado": "aprobado",
+      "detalle": "Diez respuestas SUS y SEQ de SIM-P01 recuperados."
+    },
+    {
+      "nombre": "Matriz con capturas reales y escenario identificado",
+      "estado": "aprobado",
+      "detalle": "Matriz de demostración identificada; los archivos de captura proceden de la inspección pública real."
+    },
+    {
+      "nombre": "Comparación sintética con equivalencias explícitas",
+      "estado": "aprobado",
+      "detalle": "Comparación del backend real; sin datos de usuarios."
+    },
+    {
+      "nombre": "Sprint Backlog técnico y descargas desde la interfaz",
+      "estado": "aprobado",
+      "detalle": "Dos descargas reales autenticadas; tres historias y seis tareas propuestas manualmente."
+    },
+    {
+      "nombre": "Review y cierre de SCRUM únicamente sintéticos",
+      "estado": "aprobado",
+      "detalle": "Cierre real de estados ficticios; no afirma implementación ni ceremonias con personas."
+    },
+    {
+      "nombre": "Responsive del Dashboard a 360 px",
+      "estado": "aprobado",
+      "detalle": "Cuestionario persistido de SIM-P01 cargado; sin desbordamiento horizontal a 360 px."
+    },
+    {
+      "nombre": "Prototipo manual: CSP, navegación, validación, foco y responsive",
+      "estado": "aprobado",
+      "detalle": {
+        "outline": "rgb(166, 90, 0) solid 3px",
+        "focusVisible": true
+      }
+    },
+    {
+      "nombre": "Apertura de informes HTML y exportación PDF",
+      "estado": "aprobado",
+      "detalle": "Tres informes abiertos y convertidos a PDF; imágenes cargadas y sin desbordamiento horizontal."
+    },
+    {
+      "nombre": "PDFs: extracción de texto, apertura en visor Chromium y rótulos",
+      "estado": "aprobado",
+      "detalle": "11 PDFs abiertos en el visor real y leídos con pdftotext."
+    },
+    {
+      "nombre": "Identificación sintética en JSON, Markdown, CSV y HTML",
+      "estado": "aprobado",
+      "detalle": "21 archivos sintéticos de texto con rótulo completo; 110 filas CSV de matriz identificadas individualmente. Los PNG se capturaron con el aviso en pantalla."
+    },
+    {
+      "nombre": "Enlaces e imágenes locales de los informes HTML",
+      "estado": "aprobado",
+      "detalle": "9 referencias locales existentes; fuentes externas documentadas en los informes."
+    }
+  ],
+  "errores_consola": [],
+  "accesibilidad": [
+    {
+      "pantalla": "Dashboard sintético inicial",
+      "version": "4.14.1",
+      "violaciones": [],
+      "incompletos": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodos": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodos": 9
+        }
+      ],
+      "reglas_aprobadas": 50
+    },
+    {
+      "pantalla": "Instrumentos sintéticos",
+      "version": "4.14.1",
+      "violaciones": [],
+      "incompletos": [
+        {
+          "id": "color-contrast",
+          "nodos": 9
+        }
+      ],
+      "reglas_aprobadas": 39
+    },
+    {
+      "pantalla": "Comparación sintética",
+      "version": "4.14.1",
+      "violaciones": [],
+      "incompletos": [
+        {
+          "id": "color-contrast",
+          "nodos": 9
+        }
+      ],
+      "reglas_aprobadas": 45
+    }
+  ],
+  "pdfs": [
+    {
+      "archivo": "escenario-simulado/comparacion-y-graficos.pdf",
+      "paginas": 3,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "completo comprobado"
+    },
+    {
+      "archivo": "escenario-simulado/informe-dashboard.pdf",
+      "paginas": 4,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "completo comprobado"
+    },
+    {
+      "archivo": "escenario-simulado/inicial/matriz-dashboard.pdf",
+      "paginas": 19,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "completo comprobado"
+    },
+    {
+      "archivo": "escenario-simulado/posterior/matriz-dashboard.pdf",
+      "paginas": 21,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "completo comprobado"
+    },
+    {
+      "archivo": "escenario-simulado/product-backlog.pdf",
+      "paginas": 1,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "completo comprobado"
+    },
+    {
+      "archivo": "escenario-simulado/sprint-backlog.pdf",
+      "paginas": 2,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "completo comprobado"
+    },
+    {
+      "archivo": "evidencias-tecnicas/informe-inspeccion.pdf",
+      "paginas": 12,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "no usa datos de participantes sintéticos"
+    },
+    {
+      "archivo": "evidencias-tecnicas/matriz-dashboard.pdf",
+      "paginas": 19,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "no usa datos de participantes sintéticos"
+    },
+    {
+      "archivo": "evidencias-tecnicas/product-backlog.pdf",
+      "paginas": 1,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "no usa datos de participantes sintéticos"
+    },
+    {
+      "archivo": "evidencias-tecnicas/sprint-backlog.pdf",
+      "paginas": 2,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "no usa datos de participantes sintéticos"
+    },
+    {
+      "archivo": "informe-complementario.pdf",
+      "paginas": 4,
+      "apertura_chromium": true,
+      "texto_extraido": true,
+      "extractor": "Xpdf pdftotext 4.00; -enc UTF-8 -layout",
+      "rotulo_sintetico": "completo comprobado"
+    }
+  ],
+  "motor_ui": "Chromium headless shell, igual que la suite Playwright del proyecto",
+  "motor_pdf": "Chromium completo con visor PDF integrado",
+  "nota_entorno": "Dos intentos del recorrido UI con Chromium completo fallaron al convertir descargas fetch a Blob (Failed to fetch). Los bytes HTTP eran válidos. Se usa el motor headless shell de la suite; no se atribuye la causa al producto sin aislarla.",
+  "resultado": "aprobado"
+}

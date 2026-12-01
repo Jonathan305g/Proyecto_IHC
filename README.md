@@ -131,4 +131,6 @@ El segundo comando crea datos temporales propios y los retira al terminar. Un re
 
 ## Git Flow
 
+La evaluación técnica de AutoSolución y el escenario académico identificado están en [docs/entrega-final](docs/entrega-final/README.md), con instrucciones de demostración aislada, exportaciones y límites de validación.
+
 Crear ramas desde `develop`, abrir PR hacia `develop` y reservar `main` para versiones entregables.

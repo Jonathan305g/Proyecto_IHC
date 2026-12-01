@@ -1,0 +1,73 @@
+{
+  "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+  "id": "1",
+  "plan_id": "2",
+  "solicitud_id": "6ff3c12b-079b-453f-bbbe-8fff816d0349",
+  "estado": "completado",
+  "revision_en": "2026-12-01T03:47:15.114Z",
+  "iniciado_en": "2026-12-01T03:47:15.085Z",
+  "terminado_en": "2026-12-01T03:47:15.140Z",
+  "max_intentos": 3,
+  "grupos": [
+    {
+      "id": "1",
+      "estado": "completado",
+      "intentos": 1,
+      "solicitud": {
+        "plan_id": "2",
+        "version": "1.0",
+        "observaciones": [
+          {
+            "id": "resultado:1",
+            "tarea": {
+              "id": "4",
+              "titulo": "Ajustar apariencia",
+              "criterio_exito": "Cambia a modo oscuro, identifica el estado y restaura modo claro."
+            },
+            "texto": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P01: necesita revisar la etiqueta y corregir un intento en el escenario propuesto.",
+            "resultado": "sin_ayuda"
+          },
+          {
+            "id": "resultado:2",
+            "tarea": {
+              "id": "5",
+              "titulo": "Comprobar visibilidad del dato de acceso",
+              "criterio_exito": "El campo alterna password/text y vuelve a password sin enviar datos."
+            },
+            "texto": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P01: no identifica el control en el escenario propuesto.",
+            "resultado": "no_completado"
+          },
+          {
+            "id": "resultado:3",
+            "tarea": {
+              "id": "6",
+              "titulo": "Reconocer información de acceso requerida",
+              "criterio_exito": "El formulario no envía datos vacíos y comunica qué campo obligatorio falta."
+            },
+            "texto": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales. Observación ficticia de SIM-P01: necesita revisar la etiqueta y corregir un intento en el escenario propuesto.",
+            "resultado": "con_ayuda"
+          }
+        ]
+      },
+      "meta": {
+        "estado": "completado",
+        "modo": "demo",
+        "proveedor": "demo",
+        "modelo": null,
+        "intentos": 0,
+        "advertencia": "Demostracion de contrato sin proveedor: no analiza ni descarta problemas. No usar para aprobar hallazgos."
+      },
+      "respuesta": {
+        "version": "1.0",
+        "estado": "borrador",
+        "hallazgos": [],
+        "observaciones_sin_hallazgo": [
+          "resultado:1",
+          "resultado:2",
+          "resultado:3"
+        ]
+      },
+      "reintentable": false
+    }
+  ]
+}

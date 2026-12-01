@@ -1,0 +1,184 @@
+{
+  "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+  "sesiones": [
+    {
+      "id": "1",
+      "estado": "cerrada",
+      "participante_codigo": "SIM-P01",
+      "sus": [
+        3,
+        4,
+        3,
+        4,
+        3,
+        4,
+        3,
+        4,
+        3,
+        4
+      ],
+      "seq": [
+        {
+          "tarea_id": "4",
+          "puntuacion": 4
+        },
+        {
+          "tarea_id": "5",
+          "puntuacion": 2
+        },
+        {
+          "tarea_id": "6",
+          "puntuacion": 3
+        }
+      ],
+      "version": 1,
+      "sus_puntuacion": 37.5
+    },
+    {
+      "id": "2",
+      "estado": "cerrada",
+      "participante_codigo": "SIM-P02",
+      "sus": [
+        4,
+        3,
+        4,
+        3,
+        4,
+        3,
+        4,
+        3,
+        4,
+        3
+      ],
+      "seq": [
+        {
+          "tarea_id": "4",
+          "puntuacion": 6
+        },
+        {
+          "tarea_id": "5",
+          "puntuacion": 4
+        },
+        {
+          "tarea_id": "6",
+          "puntuacion": 5
+        }
+      ],
+      "version": 1,
+      "sus_puntuacion": 62.5
+    },
+    {
+      "id": "3",
+      "estado": "cerrada",
+      "participante_codigo": "SIM-P03",
+      "sus": [
+        4,
+        2,
+        4,
+        2,
+        4,
+        2,
+        4,
+        2,
+        4,
+        2
+      ],
+      "seq": [
+        {
+          "tarea_id": "4",
+          "puntuacion": 7
+        },
+        {
+          "tarea_id": "5",
+          "puntuacion": 6
+        },
+        {
+          "tarea_id": "6",
+          "puntuacion": 6
+        }
+      ],
+      "version": 1,
+      "sus_puntuacion": 75
+    }
+  ],
+  "resultados": [
+    {
+      "id": "1",
+      "sesion_id": "1",
+      "tarea_id": "4",
+      "titulo": "Ajustar apariencia"
+    },
+    {
+      "id": "2",
+      "sesion_id": "1",
+      "tarea_id": "5",
+      "titulo": "Comprobar visibilidad del dato de acceso"
+    },
+    {
+      "id": "3",
+      "sesion_id": "1",
+      "tarea_id": "6",
+      "titulo": "Reconocer información de acceso requerida"
+    },
+    {
+      "id": "4",
+      "sesion_id": "2",
+      "tarea_id": "4",
+      "titulo": "Ajustar apariencia"
+    },
+    {
+      "id": "5",
+      "sesion_id": "2",
+      "tarea_id": "5",
+      "titulo": "Comprobar visibilidad del dato de acceso"
+    },
+    {
+      "id": "6",
+      "sesion_id": "2",
+      "tarea_id": "6",
+      "titulo": "Reconocer información de acceso requerida"
+    },
+    {
+      "id": "7",
+      "sesion_id": "3",
+      "tarea_id": "4",
+      "titulo": "Ajustar apariencia"
+    },
+    {
+      "id": "8",
+      "sesion_id": "3",
+      "tarea_id": "5",
+      "titulo": "Comprobar visibilidad del dato de acceso"
+    },
+    {
+      "id": "9",
+      "sesion_id": "3",
+      "tarea_id": "6",
+      "titulo": "Reconocer información de acceso requerida"
+    }
+  ],
+  "resumen": {
+    "sesiones_cerradas": 3,
+    "sus_n": 3,
+    "sus_promedio": 58.333333333333336,
+    "seq_n": 9,
+    "seq_promedio": 4.777777777777778,
+    "seq_por_tarea": [
+      {
+        "tarea_id": "4",
+        "n": 3,
+        "promedio": 5.666666666666667
+      },
+      {
+        "tarea_id": "5",
+        "n": 3,
+        "promedio": 4
+      },
+      {
+        "tarea_id": "6",
+        "n": 3,
+        "promedio": 4.666666666666667
+      }
+    ]
+  }
+}

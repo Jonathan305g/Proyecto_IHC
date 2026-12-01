@@ -1,0 +1,100 @@
+{
+  "fecha": "2026-12-01T03:47:16.624Z",
+  "alcance": "HTTP/SQL reales de NestJS sobre PGlite; identidad local controlada; no servicios compartidos",
+  "base_git": "339bf5da3c3ef32f73e656ade215b116c26d2e11",
+  "checks": [
+    {
+      "nombre": "API privada y migraciones en base aislada",
+      "resultado": "aprobado",
+      "detalle": "Sin token: 401; esquema y todas las migraciones ejecutadas exclusivamente en PGlite local.",
+      "fecha": "2026-12-01T03:47:05.132Z"
+    },
+    {
+      "nombre": "Matrices reales y capturas guardadas",
+      "resultado": "aprobado",
+      "detalle": "56 filas revisadas; tres capturas reales; recarga y exportación PDF/Markdown/CSV.",
+      "fecha": "2026-12-01T03:47:08.406Z"
+    },
+    {
+      "nombre": "Dos escenarios sintéticos completos",
+      "resultado": "aprobado",
+      "detalle": "Seis sesiones ficticias; 18 resultados; 18 SEQ y 60 respuestas SUS; datos y matrices conservados en la base aislada.",
+      "fecha": "2026-12-01T03:47:13.395Z"
+    },
+    {
+      "nombre": "Product Backlog y Sprint Backlog técnicos",
+      "resultado": "aprobado",
+      "detalle": "3 historias desde problemas revisados; 6 tareas técnicas manuales; ambas exportaciones abiertas por el verificador.",
+      "fecha": "2026-12-01T03:47:14.360Z"
+    },
+    {
+      "nombre": "SCRUM sintético: tareas, estados y review",
+      "resultado": "aprobado",
+      "detalle": "Tres historias y seis tareas ficticias; una historia terminada solo como estado de prueba. Review y acuerdo guardados; cierre disponible en la interfaz.",
+      "fecha": "2026-12-01T03:47:15.064Z"
+    },
+    {
+      "nombre": "IA y recuperación controladas",
+      "resultado": "aprobado",
+      "detalle": "Demo S3 explícita comprobada; Gemini visual y borrador devuelven 503 y conservan los datos.",
+      "fecha": "2026-12-01T03:47:15.245Z"
+    }
+  ],
+  "contexto": {
+    "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+    "base_git": "339bf5da3c3ef32f73e656ade215b116c26d2e11",
+    "base_datos": "PGlite local aislado; nunca Supabase",
+    "planes": [
+      {
+        "fase": "inicial",
+        "plan_id": "2",
+        "evaluacion_id": "2",
+        "sesiones": [
+          "1",
+          "2",
+          "3"
+        ],
+        "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales."
+      },
+      {
+        "fase": "posterior",
+        "plan_id": "3",
+        "evaluacion_id": "3",
+        "sesiones": [
+          "4",
+          "5",
+          "6"
+        ],
+        "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales."
+      }
+    ],
+    "gemini_real_configurado": false,
+    "gemini_modelo_configurado": null,
+    "plan_tecnico": "1",
+    "evaluacion_tecnica": "1",
+    "comparacion": {
+      "a": {
+        "plan_id": "2"
+      },
+      "b": {
+        "plan_id": "3"
+      },
+      "equivalencias": [
+        {
+          "tarea_a": "4",
+          "tarea_b": "7"
+        },
+        {
+          "tarea_a": "5",
+          "tarea_b": "8"
+        },
+        {
+          "tarea_a": "6",
+          "tarea_b": "9"
+        }
+      ]
+    },
+    "sprint_tecnico": "1",
+    "sprint_simulado": "2"
+  }
+}

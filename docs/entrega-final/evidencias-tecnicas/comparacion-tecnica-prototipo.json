@@ -1,0 +1,21 @@
+{
+  "tipo": "Comparación técnica; no participantes ni eficacia humana",
+  "original": {
+    "foco_visible": false,
+    "required_nativo": false,
+    "ayuda_login": false,
+    "evidencia": "inspeccion-autosolucion.json y AS-05"
+  },
+  "prototipo_manual": {
+    "foco": {
+      "outline": "rgb(166, 90, 0) solid 3px",
+      "focusVisible": true
+    },
+    "required_nativo": true,
+    "ayuda_navegable": true,
+    "formulario": "Validación de ejemplo local, no autenticación",
+    "tema_oscuro": "No implementado en esta referencia",
+    "contraseña_real": "No admitida; campo de dato ficticio visible"
+  },
+  "limite": "No se implementó ni desplegó el prototipo en AutoSolución. No se deduce una mejora SUS."
+}

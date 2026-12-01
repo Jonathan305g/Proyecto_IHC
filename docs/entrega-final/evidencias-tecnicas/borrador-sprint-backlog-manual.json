@@ -1,0 +1,39 @@
+{
+  "tipo": "Borrador técnico redactado por el auditor; NO generado por Gemini",
+  "version_fuente": 1,
+  "historias": [
+    {
+      "historia_id": "1",
+      "titulo": "AF-03: Explicar y declarar los campos obligatorios",
+      "descripcion": "Como persona que utiliza el login, quiero instrucciones y foco claros para acceder con autonomía.",
+      "prioridad": 2,
+      "criterio_aceptacion": "La instrucción de obligatoriedad está visible antes de enviar y cada campo expone required o aria-required=true; los errores siguen identificándose con texto y aria-invalid.",
+      "tareas": [
+        "Implementar y revisar: AF-03: Explicar y declarar los campos obligatorios",
+        "Verificar criterio por teclado y a 360 px; conservar evidencia"
+      ]
+    },
+    {
+      "historia_id": "2",
+      "titulo": "AF-02: Añadir ayuda contextual de acceso",
+      "descripcion": "Como persona que utiliza el login, quiero instrucciones y foco claros para acceder con autonomía.",
+      "prioridad": 2,
+      "criterio_aceptacion": "Existe una opción Ayuda de acceso operable por teclado, con instrucciones verificadas por el responsable y retorno al formulario sin pérdida de datos.",
+      "tareas": [
+        "Implementar y revisar: AF-02: Añadir ayuda contextual de acceso",
+        "Verificar criterio por teclado y a 360 px; conservar evidencia"
+      ]
+    },
+    {
+      "historia_id": "3",
+      "titulo": "AF-01: Hacer visible el foco de la acción principal",
+      "descripcion": "Como persona que utiliza el login, quiero instrucciones y foco claros para acceder con autonomía.",
+      "prioridad": 1,
+      "criterio_aceptacion": "Al llegar por Tab a Iniciar sesión, se distingue un contorno de al menos 2 px, sin recorte; comprobar también tema oscuro y móvil.",
+      "tareas": [
+        "Implementar y revisar: AF-01: Hacer visible el foco de la acción principal",
+        "Verificar criterio por teclado y a 360 px; conservar evidencia"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "fecha": "2026-12-01T03:34:09.883Z",
+  "alcance": "Inspección técnica real de la pantalla pública. No es una prueba con participantes.",
+  "url": "https://autosolucion-mecanica-a8194d62bbbf.herokuapp.com/login",
+  "acciones": [
+    {
+      "id": "AT-01",
+      "descripcion": "Alternar el modo oscuro y restaurar el tema inicial",
+      "tipo_tiempo": "automatización; no tiempo humano",
+      "resultado": "completado",
+      "before": "light",
+      "after": "dark",
+      "bodyBefore": "rgb(238, 242, 245)",
+      "bodyAfter": "rgb(219, 223, 226)",
+      "aria_pressed_oscuro": "true",
+      "etiqueta_final_alternativa": "Modo claro",
+      "duracion_automatizacion_ms": 496
+    },
+    {
+      "id": "AT-02",
+      "descripcion": "Alternar la visibilidad del campo de contraseña sin enviar credenciales",
+      "tipo_tiempo": "automatización; no tiempo humano",
+      "resultado": "completado",
+      "visible": "text",
+      "restaurado": "password",
+      "nombre_control": {
+        "aria": "Mostrar contraseña",
+        "title": "Mostrar contraseña",
+        "texto": "",
+        "expanded": null
+      },
+      "duracion_automatizacion_ms": 290
+    },
+    {
+      "id": "AT-03",
+      "descripcion": "Intentar continuar con el formulario vacío y comprobar la validación local",
+      "tipo_tiempo": "automatización; no tiempo humano",
+      "resultado": "completado",
+      "tipo_validacion": "personalizada en React, no required nativo",
+      "campos": [
+        {
+          "id": "",
+          "valido": true,
+          "falta_valor": false,
+          "mensaje": ""
+        },
+        {
+          "id": "",
+          "valido": true,
+          "falta_valor": false,
+          "mensaje": ""
+        }
+      ],
+      "errores_visibles": [
+        "Ingresa tu correo electrónico.",
+        "Ingresa tu contraseña."
+      ],
+      "atributos": [
+        {
+          "tipo": "email",
+          "required": false,
+          "aria_required": null,
+          "aria_invalid": "true"
+        },
+        {
+          "tipo": "password",
+          "required": false,
+          "aria_required": null,
+          "aria_invalid": "true"
+        }
+      ],
+      "foco": {
+        "id": "",
+        "tag": "INPUT"
+      },
+      "permanencia_login": true,
+      "duracion_automatizacion_ms": 433
+    }
+  ],
+  "mensajes_consola": [],
+  "solicitudes_mutacion_bloqueadas": [],
+  "capturas": [
+    "capturas/AS-01-login-escritorio.png",
+    "capturas/AS-02-login-oscuro.png",
+    "capturas/AS-03-control-contrasena.png",
+    "capturas/AS-04-validacion-vacia.png",
+    "capturas/AS-05-foco-teclado.png",
+    "capturas/AS-06-login-movil.png"
+  ],
+  "credenciales_utilizadas": false,
+  "http": 200,
+  "titulo": "IA AutoSolución",
+  "duracion_carga_automatizacion_ms": 2503,
+  "inventario": {
+    "idioma": "es",
+    "encabezados": [
+      {
+        "nivel": "H1",
+        "texto": "Sistema del taller"
+      },
+      {
+        "nivel": "H2",
+        "texto": "Iniciar sesión"
+      }
+    ],
+    "campos": [
+      {
+        "id": "",
+        "tipo": "email",
+        "nombre": "",
+        "requerido": false,
+        "autocomplete": "username",
+        "etiqueta": "Correo electrónico",
+        "aria_label": null,
+        "placeholder": "correo@ejemplo.com"
+      },
+      {
+        "id": "",
+        "tipo": "password",
+        "nombre": "",
+        "requerido": false,
+        "autocomplete": "current-password",
+        "etiqueta": "Contraseña",
+        "aria_label": null,
+        "placeholder": "Tu contraseña"
+      }
+    ],
+    "botones": [
+      {
+        "texto": "Modo oscuro",
+        "tipo": "button",
+        "titulo": "Activar modo oscuro",
+        "aria_label": "Activar modo oscuro",
+        "html": "<button class=\"theme-toggle\" type=\"button\" aria-label=\"Activar modo oscuro\" aria-pressed=\"false\" title=\"Activar modo oscuro\"><svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M283.211 512c78.962 0 151.079-35.925 198.857-94.792 7.068-8.708-.639-21.43-11.562-19.35-124.203 23.654-238.262-71.576-238.262-196.954 0-72.222 38.662-138.635 101.498-174.394 9.686-5.512 7.25-20.197-3.756-22.23A258.156 258.156 0 0 0 283.211 0c-141.309 0-256 114.511-256 256 0 141.309 114.511 256 256 25"
+      },
+      {
+        "texto": "",
+        "tipo": "button",
+        "titulo": "Mostrar contraseña",
+        "aria_label": "Mostrar contraseña",
+        "html": "<button type=\"button\" aria-label=\"Mostrar contraseña\" title=\"Mostrar contraseña\"><svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 576 512\" aria-hidden=\"true\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M572.52 241.4C518.29 135.59 410.93 64 288 64S57.68 135.64 3.48 241.41a32.35 32.35 0 0 0 0 29.19C57.71 376.41 165.07 448 288 448s230.32-71.64 284.52-177.41a32.35 32.35 0 0 0 0-29.19zM288 400a144 144 0 1 1 144-144 143.93 143.93 0 0 1-144 144zm0-240a95.31 95.31 0 0 0-25.31 3.79 47.85 47.85 0 0 1-66.9 66.9A95.78 95.78 0 1 0 288 160z\"></path></svg>"
+      },
+      {
+        "texto": "Iniciar sesión",
+        "tipo": "submit",
+        "titulo": "",
+        "aria_label": null,
+        "html": "<button class=\"btn btn-primary login-submit\"><svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M416 448h-84c-6.6 0-12-5.4-12-12v-40c0-6.6 5.4-12 12-12h84c17.7 0 32-14.3 32-32V160c0-17.7-14.3-32-32-32h-84c-6.6 0-12-5.4-12-12V76c0-6.6 5.4-12 12-12h84c53 0 96 43 96 96v192c0 53-43 96-96 96zm-47-201L201 79c-15-15-41-4.5-41 17v96H24c-13.3 0-24 10.7-24 24v96c0 13.3 10.7 24 24 24h136v96c0 21.5 26 32 41 17l168-168c9.3-9.4 9.3-24.6 0-34z\"></path></svg>Iniciar sesión</button>"
+      },
+      {
+        "texto": "Instalar aplicación",
+        "tipo": "button",
+        "titulo": "Ver opciones para instalar IA AutoSolución",
+        "aria_label": null,
+        "html": "<button type=\"button\" title=\"Ver opciones para instalar IA AutoSolución\" class=\"pwa-install-button btn btn-primary btn-sm\"><svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M216 0h80c13.3 0 24 10.7 24 24v168h87.7c17.8 0 26.7 21.5 14.1 34.1L269.7 378.3c-7.5 7.5-19.8 7.5-27.3 0L90.1 226.1c-12.6-12.6-3.7-34.1 14.1-34.1H192V24c0-13.3 10.7-24 24-24zm296 376v112c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V376c0-13.3 10.7-24 24-24h146.7l49 49c20.1 20.1 52.5 20.1 72.6 0l49-49H4"
+      }
+    ],
+    "enlaces": [],
+    "landmarks": [
+      "MAIN"
+    ]
+  },
+  "teclado": [
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "texto": "Modo oscuro",
+      "aria_label": "Activar modo oscuro",
+      "outline": "color(srgb 0.0431373 0.435294 0.741176 / 0.35) solid 3px",
+      "box_shadow": "none"
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "texto": "email",
+      "aria_label": null,
+      "outline": "rgb(23, 43, 63) none 3px",
+      "box_shadow": "none"
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "texto": "password",
+      "aria_label": null,
+      "outline": "rgb(23, 43, 63) none 3px",
+      "box_shadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "texto": "",
+      "aria_label": "Mostrar contraseña",
+      "outline": "rgb(11, 111, 189) solid 2px",
+      "box_shadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "texto": "Iniciar sesión",
+      "aria_label": null,
+      "outline": "rgb(255, 255, 255) none 0px",
+      "box_shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "texto": "Instalar aplicación",
+      "aria_label": null,
+      "outline": "rgb(255, 255, 255) none 0px",
+      "box_shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    {
+      "tag": "BODY",
+      "id": "",
+      "texto": "Modo oscuroSistema del tallerIniciar sesiónCorreo electrónicoIngresa t",
+      "aria_label": null,
+      "outline": "rgb(23, 43, 63) none 3px",
+      "box_shadow": "none"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "texto": "Modo oscuro",
+      "aria_label": "Activar modo oscuro",
+      "outline": "color(srgb 0.0431373 0.435294 0.741176 / 0.35) solid 3px",
+      "box_shadow": "none"
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "texto": "email",
+      "aria_label": null,
+      "outline": "rgb(23, 43, 63) none 3px",
+      "box_shadow": "none"
+    }
+  ],
+  "foco_boton_antes": {
+    "outline": "rgb(255, 255, 255) none 3px",
+    "outlineOffset": "0px",
+    "boxShadow": "none",
+    "border": "1px solid rgb(23, 90, 145)",
+    "background": "rgb(23, 90, 145)",
+    "color": "rgb(255, 255, 255)",
+    "filter": "none",
+    "transform": "none"
+  },
+  "foco_boton_despues": {
+    "outline": "rgb(255, 255, 255) none 0px",
+    "outlineOffset": "2px",
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "border": "1px solid rgb(23, 90, 145)",
+    "background": "rgb(23, 90, 145)",
+    "color": "rgb(255, 255, 255)",
+    "filter": "none",
+    "transform": "none"
+  },
+  "boton_en_foco": true,
+  "responsive": [
+    {
+      "ancho": 360,
+      "contenido": 360,
+      "desbordamiento": false
+    },
+    {
+      "ancho": 768,
+      "contenido": 768,
+      "desbordamiento": false
+    },
+    {
+      "ancho": 1440,
+      "contenido": 1440,
+      "desbordamiento": false
+    }
+  ],
+  "axe": {
+    "version": "4.14.1",
+    "violaciones": [],
+    "incompletos": [],
+    "reglas_aprobadas": [
+      "aria-allowed-attr",
+      "aria-allowed-role",
+      "aria-conditional-attr",
+      "aria-deprecated-role",
+      "aria-hidden-body",
+      "aria-hidden-focus",
+      "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-roles",
+      "aria-valid-attr-value",
+      "aria-valid-attr",
+      "autocomplete-valid",
+      "avoid-inline-spacing",
+      "button-name",
+      "color-contrast",
+      "document-title",
+      "duplicate-id-aria",
+      "empty-heading",
+      "form-field-multiple-labels",
+      "heading-order",
+      "html-has-lang",
+      "html-lang-valid",
+      "image-alt",
+      "image-redundant-alt",
+      "label-title-only",
+      "label",
+      "landmark-main-is-top-level",
+      "landmark-no-duplicate-main",
+      "landmark-one-main",
+      "landmark-unique",
+      "meta-viewport-large",
+      "meta-viewport",
+      "nested-interactive",
+      "page-has-heading-one",
+      "region",
+      "target-size"
+    ]
+  }
+}

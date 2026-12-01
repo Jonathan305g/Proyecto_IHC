@@ -1,0 +1,33 @@
+{
+  "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+  "formula_sus": "Σ(impares: respuesta−1; pares: 5−respuesta) × 2.5",
+  "origen": "Selección técnica determinista; no participantes",
+  "resultados": [
+    {
+      "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+      "fase": "inicial",
+      "n_sesiones": 3,
+      "n_resultados": 9,
+      "exito_autonomo": 66.67,
+      "exito_asistido": 22.22,
+      "no_completado": 11.11,
+      "tiempo_global_segundos": 39.22222222222222,
+      "errores_globales": 0.8888888888888888,
+      "seq": 4.777777777777778,
+      "sus": 58.333333333333336
+    },
+    {
+      "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+      "fase": "posterior",
+      "n_sesiones": 3,
+      "n_resultados": 9,
+      "exito_autonomo": 100,
+      "exito_asistido": 0,
+      "no_completado": 0,
+      "tiempo_global_segundos": 17.88888888888889,
+      "errores_globales": 0.1111111111111111,
+      "seq": 6.333333333333333,
+      "sus": 86.66666666666667
+    }
+  ]
+}

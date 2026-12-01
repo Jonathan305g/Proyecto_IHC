@@ -1,0 +1,8 @@
+{
+  "fecha": "2026-12-01T03:47:15.243Z",
+  "gemini_real": "No ejecutado: configuración privada ausente",
+  "modo_observaciones": "demo explícito del proyecto; cero hallazgos; cero solicitudes al proveedor",
+  "prototipo_ia": "503 esperado; no hay modo demo visual",
+  "borrador_sprint_ia": "503 esperado; no se inyectó una respuesta falsa",
+  "alternativa": "Prototipo y borrador técnicos manuales, identificados como tales, mediante el renderizador existente."
+}

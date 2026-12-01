@@ -1,0 +1,622 @@
+{
+  "aviso": "ESCENARIO SIMULADO — Datos sintéticos para demostración técnica. No corresponde a participantes reales.",
+  "tipo": "Contraste medido con axe en el Dashboard; datos de prueba ficticios; captura anterior a la correccion.",
+  "hallazgos": [
+    {
+      "pantalla": "Dashboard sintético inicial",
+      "version": "4.14.1",
+      "violaciones": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#16a34a",
+                    "bgColor": "#ffffff",
+                    "contrastRatio": 3.29,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<article class=\"dashboard-card card-sin-ayuda\">",
+                      "target": [
+                        ".card-sin-ayuda"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.29 (foreground color: #16a34a, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"eyebrow\" style=\"color: rgb(22, 163, 74);\">AUTÓNOMO</span>",
+              "target": [
+                ".card-sin-ayuda > .dashboard-card-header > .eyebrow"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.29 (foreground color: #16a34a, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#d97706",
+                    "bgColor": "#ffffff",
+                    "contrastRatio": 3.18,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<article class=\"dashboard-card card-con-ayuda\">",
+                      "target": [
+                        ".card-con-ayuda"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.18 (foreground color: #d97706, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"eyebrow\" style=\"color: rgb(217, 119, 6);\">ASISTIDO</span>",
+              "target": [
+                ".card-con-ayuda > .dashboard-card-header > .eyebrow"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #d97706, background color: #ffffff, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ffffff",
+                    "bgColor": "#16a34a",
+                    "contrastRatio": 3.29,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"bar-segment segment-sin-ayuda\" title=\"Sin ayuda: 66.67% (6)\" style=\"width: 66.67%; background: rgb(22, 163, 74);\"><span>66.67%</span></div>",
+                      "target": [
+                        ".segment-sin-ayuda"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.29 (foreground color: #ffffff, background color: #16a34a, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span>66.67%</span>",
+              "target": [
+                ".segment-sin-ayuda > span"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.29 (foreground color: #ffffff, background color: #16a34a, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ffffff",
+                    "bgColor": "#d97706",
+                    "contrastRatio": 3.18,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"bar-segment segment-con-ayuda\" title=\"Con ayuda: 22.22% (2)\" style=\"width: 22.22%; background: rgb(217, 119, 6);\"><span>22.22%</span></div>",
+                      "target": [
+                        ".segment-con-ayuda"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.18 (foreground color: #ffffff, background color: #d97706, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span>22.22%</span>",
+              "target": [
+                ".segment-con-ayuda > span"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #ffffff, background color: #d97706, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ffffff",
+                    "bgColor": "#16a34a",
+                    "contrastRatio": 3.29,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"bar-segment\" title=\"Sin ayuda: 100%\" style=\"width: 100%; background: rgb(22, 163, 74);\"><span>100%</span></div>",
+                      "target": [
+                        "div[title=\"Sin ayuda: 100%\"]"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.29 (foreground color: #ffffff, background color: #16a34a, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span>100%</span>",
+              "target": [
+                "div[title=\"Sin ayuda: 100%\"] > span"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.29 (foreground color: #ffffff, background color: #16a34a, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ffffff",
+                    "bgColor": "#16a34a",
+                    "contrastRatio": 3.29,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"bar-segment\" title=\"Sin ayuda: 33.33%\" style=\"width: 33.33%; background: rgb(22, 163, 74);\"><span>33.33%</span></div>",
+                      "target": [
+                        "div[title=\"Sin ayuda: 33.33%\"]"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.29 (foreground color: #ffffff, background color: #16a34a, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span>33.33%</span>",
+              "target": [
+                "div[title=\"Sin ayuda: 33.33%\"] > span"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.29 (foreground color: #ffffff, background color: #16a34a, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ffffff",
+                    "bgColor": "#d97706",
+                    "contrastRatio": 3.18,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"bar-segment\" title=\"Con ayuda: 33.33%\" style=\"width: 33.33%; background: rgb(217, 119, 6);\"><span>33.33%</span></div>",
+                      "target": [
+                        ".task-bar-row[role=\"listitem\"]:nth-child(2) > .task-bar-track > .bar-sm.stacked-bar-container[role=\"img\"] > .bar-segment[title=\"Con ayuda: 33.33%\"]"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.18 (foreground color: #ffffff, background color: #d97706, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span>33.33%</span>",
+              "target": [
+                ".task-bar-row[role=\"listitem\"]:nth-child(2) > .task-bar-track > .bar-sm.stacked-bar-container[role=\"img\"] > .bar-segment[title=\"Con ayuda: 33.33%\"] > span"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #ffffff, background color: #d97706, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ffffff",
+                    "bgColor": "#16a34a",
+                    "contrastRatio": 3.29,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"bar-segment\" title=\"Sin ayuda: 66.67%\" style=\"width: 66.67%; background: rgb(22, 163, 74);\"><span>66.67%</span></div>",
+                      "target": [
+                        "div[title=\"Sin ayuda: 66.67%\"]"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.29 (foreground color: #ffffff, background color: #16a34a, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span>66.67%</span>",
+              "target": [
+                "div[title=\"Sin ayuda: 66.67%\"] > span"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.29 (foreground color: #ffffff, background color: #16a34a, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ffffff",
+                    "bgColor": "#d97706",
+                    "contrastRatio": 3.18,
+                    "fontSize": "8.3pt (11px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"bar-segment\" title=\"Con ayuda: 33.33%\" style=\"width: 33.33%; background: rgb(217, 119, 6);\"><span>33.33%</span></div>",
+                      "target": [
+                        ".task-bar-row[role=\"listitem\"]:nth-child(3) > .task-bar-track > .bar-sm.stacked-bar-container[role=\"img\"] > .bar-segment[title=\"Con ayuda: 33.33%\"]"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.18 (foreground color: #ffffff, background color: #d97706, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span>33.33%</span>",
+              "target": [
+                ".task-bar-row[role=\"listitem\"]:nth-child(3) > .task-bar-track > .bar-sm.stacked-bar-container[role=\"img\"] > .bar-segment[title=\"Con ayuda: 33.33%\"] > span"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #ffffff, background color: #d97706, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#16a34a",
+                    "bgColor": "#f8fafc",
+                    "contrastRatio": 3.14,
+                    "fontSize": "9.0pt (12px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<th scope=\"col\" class=\"col-category\"><span class=\"th-cat-title\" style=\"color: rgb(22, 163, 74);\">Sin ayuda</span><small class=\"th-cat-sub\">Cant. · % · Tiempo · Err.</small></th>",
+                      "target": [
+                        ".col-category[scope=\"col\"]:nth-child(3)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.14 (foreground color: #16a34a, background color: #f8fafc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"th-cat-title\" style=\"color: rgb(22, 163, 74);\">Sin ayuda</span>",
+              "target": [
+                ".col-category[scope=\"col\"]:nth-child(3) > .th-cat-title"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.14 (foreground color: #16a34a, background color: #f8fafc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#d97706",
+                    "bgColor": "#f8fafc",
+                    "contrastRatio": 3.04,
+                    "fontSize": "9.0pt (12px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<th scope=\"col\" class=\"col-category\"><span class=\"th-cat-title\" style=\"color: rgb(217, 119, 6);\">Con ayuda</span><small class=\"th-cat-sub\">Cant. · % · Tiempo · Err.</small></th>",
+                      "target": [
+                        ".col-category[scope=\"col\"]:nth-child(4)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.04 (foreground color: #d97706, background color: #f8fafc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span class=\"th-cat-title\" style=\"color: rgb(217, 119, 6);\">Con ayuda</span>",
+              "target": [
+                ".col-category[scope=\"col\"]:nth-child(4) > .th-cat-title"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.04 (foreground color: #d97706, background color: #f8fafc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#16a34a",
+                    "bgColor": "#ffffff",
+                    "contrastRatio": 3.29,
+                    "fontSize": "9.8pt (13px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<td class=\"cell-cat cell-sin-ayuda\">",
+                      "target": [
+                        "tr:nth-child(1) > .cell-sin-ayuda.cell-cat"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.29 (foreground color: #16a34a, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<strong style=\"color: rgb(22, 163, 74);\">100%</strong>",
+              "target": [
+                "tr:nth-child(1) > .cell-sin-ayuda.cell-cat > .metric-cell-group > .metric-cell-primary > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.29 (foreground color: #16a34a, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#d97706",
+                    "bgColor": "#ffffff",
+                    "contrastRatio": 3.18,
+                    "fontSize": "9.8pt (13px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<td class=\"cell-cat cell-con-ayuda\">",
+                      "target": [
+                        "tr:nth-child(1) > .cell-con-ayuda.cell-cat"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.18 (foreground color: #d97706, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<strong style=\"color: rgb(217, 119, 6);\">0%</strong>",
+              "target": [
+                "tr:nth-child(1) > .cell-con-ayuda.cell-cat > .metric-cell-group > .metric-cell-primary > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #d97706, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#16a34a",
+                    "bgColor": "#ffffff",
+                    "contrastRatio": 3.29,
+                    "fontSize": "9.8pt (13px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<td class=\"cell-cat cell-sin-ayuda\">",
+                      "target": [
+                        "tr:nth-child(2) > .cell-sin-ayuda.cell-cat"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.29 (foreground color: #16a34a, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<strong style=\"color: rgb(22, 163, 74);\">33.33%</strong>",
+              "target": [
+                "tr:nth-child(2) > .cell-sin-ayuda.cell-cat > .metric-cell-group > .metric-cell-primary > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.29 (foreground color: #16a34a, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#d97706",
+                    "bgColor": "#ffffff",
+                    "contrastRatio": 3.18,
+                    "fontSize": "9.8pt (13px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<td class=\"cell-cat cell-con-ayuda\">",
+                      "target": [
+                        "tr:nth-child(2) > .cell-con-ayuda.cell-cat"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.18 (foreground color: #d97706, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<strong style=\"color: rgb(217, 119, 6);\">33.33%</strong>",
+              "target": [
+                "tr:nth-child(2) > .cell-con-ayuda.cell-cat > .metric-cell-group > .metric-cell-primary > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #d97706, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#16a34a",
+                    "bgColor": "#ffffff",
+                    "contrastRatio": 3.29,
+                    "fontSize": "9.8pt (13px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<td class=\"cell-cat cell-sin-ayuda\">",
+                      "target": [
+                        "tr:nth-child(3) > .cell-sin-ayuda.cell-cat"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.29 (foreground color: #16a34a, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<strong style=\"color: rgb(22, 163, 74);\">66.67%</strong>",
+              "target": [
+                "tr:nth-child(3) > .cell-sin-ayuda.cell-cat > .metric-cell-group > .metric-cell-primary > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.29 (foreground color: #16a34a, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#d97706",
+                    "bgColor": "#ffffff",
+                    "contrastRatio": 3.18,
+                    "fontSize": "9.8pt (13px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<td class=\"cell-cat cell-con-ayuda\">",
+                      "target": [
+                        "tr:nth-child(3) > .cell-con-ayuda.cell-cat"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.18 (foreground color: #d97706, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<strong style=\"color: rgb(217, 119, 6);\">33.33%</strong>",
+              "target": [
+                "tr:nth-child(3) > .cell-con-ayuda.cell-cat > .metric-cell-group > .metric-cell-primary > strong"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.18 (foreground color: #d97706, background color: #ffffff, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "incompletos": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodos": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodos": 9
+        }
+      ],
+      "reglas_aprobadas": 50
+    }
+  ]
+}
