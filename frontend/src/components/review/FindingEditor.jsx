@@ -43,6 +43,7 @@ export default function FindingEditor({ planId, finding, onChanged, onBusy, disa
       </section>
       <form onSubmit={e => { e.preventDefault(); action('save') }} aria-label="Edición de la propuesta">
         <h3>Revisión humana</h3>
+        <p className="field-hint">Editar esta propuesta conserva las observaciones originales como evidencia. Solo se guarda el contenido de tu revisión; la fuente permanece sin cambios.</p>
         <fieldset disabled={frozen}><legend>Contenido revisado</legend>
           <label htmlFor="finding-summary">Resumen revisado</label><textarea id="finding-summary" required maxLength={1000} aria-describedby="finding-summary-help" placeholder="Ej.: Se necesitó ayuda para encontrar el botón Confirmar." value={draft.resumen} onChange={e => change('resumen', e.target.value)} />
           <p id="finding-summary-help" className="field-help-text">Describe el problema que demuestran las observaciones de la izquierda. Puedes corregir el texto de IA.</p>
