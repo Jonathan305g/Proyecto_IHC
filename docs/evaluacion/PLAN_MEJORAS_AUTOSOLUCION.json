@@ -1,0 +1,37 @@
+{
+  "plan_id": "1",
+  "nombre": "Sprint 1 - Claridad de consultas y diagnóstico de AutoSolución",
+  "objetivo": "Aplicar y verificar las mejoras de selección de orden, estados vacíos y búsqueda derivadas de los tres hallazgos del plan automotriz.",
+  "fecha_inicio": "2026-12-02",
+  "fecha_fin": "2026-12-08",
+  "capacidad_puntos": 8,
+  "responsable_propuesto": "Grupo 6",
+  "estado_del_registro": "Planificación preparada; pendiente de registrar en el aplicativo activo",
+  "historias": [
+    {
+      "historia_id": "3",
+      "prioridad": 1,
+      "puntos_propuestos": 3,
+      "titulo": "Identificar la orden y orientar la consulta del diagnóstico",
+      "tareas": ["Etiquetar el selector y mostrar total no disponible sin selección", "Verificar consulta y evidencias con una orden de prueba accesible"],
+      "estado": "pendiente"
+    },
+    {
+      "historia_id": "2",
+      "prioridad": 2,
+      "puntos_propuestos": 3,
+      "titulo": "Explicar el estado vacío del seguimiento y orientar la recuperación",
+      "tareas": ["Mostrar orientación contextual y siguiente paso permitido al rol", "Comprobar filtros sin coincidencias, conjunto vacío y error de carga conocido"],
+      "estado": "pendiente"
+    },
+    {
+      "historia_id": "1",
+      "prioridad": 3,
+      "puntos_propuestos": 2,
+      "titulo": "Distinguir coincidencias y facilitar la limpieza de filtros",
+      "tareas": ["Separar contador de coincidencias y total general", "Implementar Limpiar filtros y verificar recuperación del listado"],
+      "estado": "pendiente"
+    }
+  ],
+  "verificacion_posterior": ["Registrar los puntos y responsable antes de seleccionar las historias", "Guardar la planificación y comprobarla al recargar", "Crear las seis tareas y descargar Sprint Backlog Markdown/PDF", "Activar solo al comenzar el trabajo; cerrar con entregas y retrospectiva comprobables"]
+}

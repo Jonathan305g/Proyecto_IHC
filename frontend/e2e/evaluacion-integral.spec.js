@@ -143,7 +143,7 @@ test('Evaluacion: generar propuesta, validar formulario, navegar y descargar HTM
       { exact: true }
     )
     .check()
-  await page.getByRole('button', { name: 'Generar interfaz mejorada', exact: true }).click()
+  await page.getByRole('button', { name: 'Generar nueva interfaz con Gemini', exact: true }).click()
   const frame = page.frameLocator('iframe[title="Vista previa de la interfaz mejorada"]')
   await expect(frame.getByRole('heading', { name: 'Reserva clara', exact: true })).toBeVisible()
   expect(state.prototypeCalls).toBe(1)
@@ -155,7 +155,7 @@ test('Evaluacion: generar propuesta, validar formulario, navegar y descargar HTM
   await frame.getByRole('button', { name: 'Consultar reserva', exact: true }).click()
   await expect(frame.getByRole('heading', { name: 'Consultar reserva', exact: true })).toBeVisible()
   const download = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Descargar interfaz HTML', exact: true }).click()
+  await page.getByRole('button', { name: 'Descargar HTML de esta versión', exact: true }).click()
   expect((await download).suggestedFilename()).toBe('propuesta-1.html')
 })
 test('Evaluacion: movil 360px y exportaciones mantienen el contenido dentro de la pantalla', async ({
