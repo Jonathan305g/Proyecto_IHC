@@ -649,8 +649,56 @@ test('Evaluacion IA: multimodal, revision separada, ejecuciones acotadas y proto
         assert.equal((await f.api(`/planes/202/evaluaciones/${study}/prototipos/${x}`)).status, 404)
         const json = await f.api(`/planes/101/evaluaciones/${study}/prototipos/${x}/json`)
         assert.equal(json.body.especificacion.pantallas.length, 1)
+        const local = await req('prototipos/local', {
+          version: detail.version + 1,
+          solicitud_id: randomUUID(),
+          codigos: ['N02'],
+        })
+        assert.equal(local.status, 200)
+        assert.equal(local.body.modelo, 'local-ihc')
+        const lp = await f.api(
+          `/planes/101/evaluaciones/${study}/prototipos/${local.body.prototipo_id}`
+        )
+        assert.equal(lp.status, 200)
+        assert.ok(lp.body.html.includes('Reservar sala'))
+        assert.ok(!lp.body.html.includes('Flujo principal mejorado'))
+        assert.ok(lp.body.html.includes('N02'))
       }
     )
+    await t.test('repara una respuesta de prototipo invalida y guarda solo la version valida', async () => {
+      detail = (await f.api(`/planes/101/evaluaciones/${study}`)).body
+      const before = detail.prototipos.length
+      const initialCalls = calls
+      let replies = 0
+      makeReply = () => {
+        const value = proto(['N02'])
+        if (replies++ === 0) value.pantallas[0].titulo = 'x'.repeat(101)
+        return value
+      }
+      const generated = await req('prototipos', body(['N02']))
+      assert.equal(generated.status, 200)
+      assert.equal(calls - initialCalls, 2)
+      assert.ok(lastParts.some((part) => part.text?.includes('errores_de_estructura')))
+      assert.ok(!lastParts.some((part) => part.inlineData), 'La reparacion no repite las capturas')
+      const after = (await f.api(`/planes/101/evaluaciones/${study}`)).body
+      assert.equal(after.prototipos.length, before + 1)
+    })
+    await t.test('dos formatos invalidos conservan las propuestas y exponen solo la regla fallida', async () => {
+      detail = (await f.api(`/planes/101/evaluaciones/${study}`)).body
+      const before = detail.prototipos.length
+      const initialCalls = calls
+      makeReply = () => ({ ...proto(['N02']), acento: 'NO-ADMITIDO' })
+      const failed = await req('prototipos', body(['N02']))
+      assert.equal(failed.status, 503)
+      assert.equal(failed.body.code, 'SERVICE_UNAVAILABLE')
+      assert.deepEqual(failed.body.details, [{ campo: '/acento', regla: 'enum' }])
+      assert.equal(calls - initialCalls, 2)
+      assert.ok(!JSON.stringify(failed.body).includes('NO-ADMITIDO'))
+      const after = (await f.api(`/planes/101/evaluaciones/${study}`)).body
+      assert.equal(after.prototipos.length, before)
+      assert.equal(after.trabajo_id, null)
+      assert.equal((await f.api(`/planes/101/evaluaciones/${study}/prototipos/${after.prototipos[0].id}/html`)).status, 200)
+    })
     await t.test(
       'fallo de proveedor conserva decisiones, registra estado y libera el trabajo',
       async () => {

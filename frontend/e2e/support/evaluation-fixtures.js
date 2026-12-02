@@ -252,6 +252,8 @@ export async function setupEvaluation(page, options = {}) {
     if (suffix === `prototipos/${protoId}`)
       return reply({
         id: protoId,
+        modelo: 'gemini-test',
+        creado_en: '2026-11-30T16:00:00Z',
         version_fuente: s.version - 1,
         fuentes: [{ codigo: 'N02' }],
         especificacion: specification,

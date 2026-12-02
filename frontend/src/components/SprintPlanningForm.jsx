@@ -3,8 +3,8 @@ import ConfirmModal from './ConfirmModal.jsx'
 import { planningDraft, planningPayload, selectedPoints } from '../domain/scrum.js'
 import UnsavedChangesGuard from './UnsavedChangesGuard.jsx'
 
-export default function SprintPlanningForm({ sprint, stories, members, busy, onSave, onCancel }) {
- const [draft, setDraft] = useState(() => planningDraft(sprint)), [dirty, setDirty] = useState(false), [confirm, setConfirm] = useState(false)
+export default function SprintPlanningForm({ sprint, initialDraft, stories, members, busy, onSave, onCancel }) {
+ const [draft, setDraft] = useState(() => initialDraft || planningDraft(sprint)), [dirty, setDirty] = useState(Boolean(initialDraft)), [confirm, setConfirm] = useState(false)
  const key = useRef(crypto.randomUUID()), points = selectedPoints(stories, draft.historias), remaining = Number(draft.capacidad) - points.total
  const update = (k, v) => { setDraft(d => ({ ...d, [k]: v })); setDirty(true) }
  const toggle = id => update('historias', draft.historias.some(h => h.historia_id === id) ? draft.historias.filter(h => h.historia_id !== id) : [...draft.historias, { historia_id: id, responsable_id: null }])

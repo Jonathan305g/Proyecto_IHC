@@ -3,8 +3,10 @@ import { setupReview, loginReview } from './sprint3-fixtures.js'
 export { loginReview as loginProduct }
 export async function setupProduct(page, options = {}) {
  const review = await setupReview(page)
- const state = { review, members: [{ id: '1', alias: 'Equipo producto', activo: true, version: 1 }], sprints: [], calls: [], requests: new Map(), failSave: Boolean(options.failSave), failMove: false }
+ const state = { review, members: options.emptyMembers ? [] : [{ id: '1', alias: 'Equipo producto', activo: true, version: 1 }], sprints: [], calls: [], requests: new Map(), failSave: Boolean(options.failSave), failMove: false }
  const stories = [{ id: '1', titulo: 'Confirmación persistente', descripcion: 'Confirmar guardado', criterio_aceptacion: 'Se muestra mensaje', puntos: 3, estado: 'pendiente', version: 1, orden: 1, prioridad: 2 }, { id: '2', titulo: 'Recuperar filtros', descripcion: 'Conservar filtros', criterio_aceptacion: 'Recupera', puntos: 5, estado: 'pendiente', version: 1, orden: 2, prioridad: 3 }]
+ if (options.unestimated) stories.forEach(s => { s.puntos = null })
+ state.stories = stories
  const recalc = s => {
   s.historias.forEach(h => { const tasks = s.tareas.filter(t => t.historia_id === h.id); h.estado = tasks.length && tasks.every(t => t.estado === 'terminada') ? 'terminada' : tasks.some(t => t.estado === 'en_revision') ? 'en_revision' : tasks.some(t => t.estado !== 'pendiente') ? 'en_progreso' : 'pendiente' })
   const total = s.historias.reduce((n, h) => n + h.puntos, 0), done = s.historias.filter(h => h.estado === 'terminada').reduce((n, h) => n + h.puntos, 0), tasksDone = s.tareas.filter(t => t.estado === 'terminada').length
@@ -17,10 +19,15 @@ export async function setupProduct(page, options = {}) {
   const match = url.pathname.match(/^\/api\/planes\/(\d+)\/(.+)$/)
   if (!match) return route.fallback()
   const [, p, suffix] = match, reply = (json, status = 200) => route.fulfill({ status, json })
-  if (!suffix.startsWith('sprints-producto') && !suffix.startsWith('responsables-producto') && suffix !== 'historias') return route.fallback()
+  if (!suffix.startsWith('sprints-producto') && !suffix.startsWith('responsables-producto') && suffix !== 'historias' && !/^historias\/\d+$/.test(suffix)) return route.fallback()
   expect(req.headers().authorization).toMatch(/^Bearer /)
   state.calls.push({ suffix, method, body })
   if (suffix === 'historias') return reply({ plan_id: p, version_orden: 1, historias: p === '1' ? stories : [] })
+  if (/^historias\/\d+$/.test(suffix) && method === 'PATCH') {
+   const story = stories.find(s => s.id === suffix.split('/')[1])
+   if (body.version !== story.version) return reply({ message: 'La historia cambió. Recarga antes de editar.' }, 409)
+   Object.assign(story, body, { version: story.version + 1 }); return reply(story)
+  }
   if (suffix === 'responsables-producto' && method === 'GET') return reply(state.members)
   if (suffix === 'responsables-producto' && method === 'POST') { const m = { id: String(state.members.length + 1), alias: body.alias, activo: true, version: 1 }; state.members.push(m); return reply(m, 201) }
   if (suffix === 'sprints-producto' && method === 'GET') return reply(state.sprints.filter(s => s.plan_id === p))

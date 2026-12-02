@@ -7,6 +7,8 @@ export default function ProposalStep({ p, data, busy, run }) {
     [protoId, setProtoId] = useState(data.prototipos[0]?.id || ''),
     [proto, setProto] = useState(null),
     [error, setError] = useState(''),
+    [generating, setGenerating] = useState(''),
+    [generationFailed, setGenerationFailed] = useState(false),
     [width, setWidth] = useState('full'),
     key = useRef(crypto.randomUUID())
   useEffect(() => {
@@ -26,35 +28,50 @@ export default function ProposalStep({ p, data, busy, run }) {
     setPrivacy(false)
     key.current = crypto.randomUUID()
   }, [data.version])
+  useEffect(() => {
+    if (!protoId && data.prototipos[0]) setProtoId(data.prototipos[0].id)
+  }, [data.prototipos, protoId])
   const toggle = (code) => {
     setPrivacy(false)
     key.current = crypto.randomUUID()
     setChecked((old) => (old.includes(code) ? old.filter((x) => x !== code) : [...old, code]))
   }
-  async function generate() {
-    const r = await run(
-      () =>
-        evaluation.generar(p, data.id, {
-          version: data.version,
-          solicitud_id: key.current,
-          privacidad_confirmada: privacy,
-          codigos: checked,
-        }),
-      'Propuesta visual guardada. Revisa el resultado y sus mejoras.'
-    )
-    if (r?.prototipo_id) {
-      setProtoId(r.prototipo_id)
-      setPrivacy(false)
+  async function generate(useLocal = false) {
+    setGenerating(useLocal ? 'local' : 'gemini')
+    setGenerationFailed(false)
+    try {
+      const r = await run(
+        () =>
+          useLocal
+            ? evaluation.generarLocal(p, data.id, {
+                version: data.version,
+                solicitud_id: key.current,
+                codigos: checked,
+              })
+            : evaluation.generar(p, data.id, {
+                version: data.version,
+                solicitud_id: key.current,
+                privacidad_confirmada: privacy,
+                codigos: checked,
+              }),
+        'Nueva interfaz guardada. Revisa la vista previa y descarga esta versión.'
+      )
+      if (r?.prototipo_id) {
+        setProtoId(r.prototipo_id)
+        setPrivacy(false)
+      } else setGenerationFailed(true)
+    } finally {
+      setGenerating('')
+      key.current = crypto.randomUUID()
     }
-    key.current = crypto.randomUUID()
   }
   return (
     <>
       <section className="form-panel evaluation-form">
-        <h2>4. Construir una propuesta de interfaz</h2>
+        <h2>4. Generar la interfaz mejorada</h2>
         <p>
-          Selecciona los problemas revisados que quieres resolver. Gemini propondrá pantallas con
-          etiquetas, campos y acciones; podrás recorrerlas y descargar su código.
+          Selecciona las mejoras que quieres incorporar a las pantallas del producto evaluado.
+          Generar crea una versión nueva. Más abajo puedes recorrer y descargar las versiones guardadas.
         </p>
         {!eligible.length ? (
           <p className="notice">
@@ -64,7 +81,7 @@ export default function ProposalStep({ p, data, busy, run }) {
         ) : (
           <>
             <fieldset disabled={busy}>
-              <legend>Mejoras revisadas que se incorporarán · máximo 20</legend>
+              <legend>Mejoras solicitadas para esta versión · máximo 20</legend>
               {eligible.map((f) => (
                 <label className="method-option" key={f.id}>
                   <input
@@ -92,23 +109,41 @@ export default function ProposalStep({ p, data, busy, run }) {
               Revisé las capturas, el contexto y las mejoras seleccionadas y confirmo que puedo
               enviarlos a Gemini.
             </label>
-            <button
-              className="button button-primary"
-              disabled={busy || !privacy || !checked.length}
-              onClick={generate}
-            >
-              {busy ? 'Construyendo propuesta…' : 'Generar interfaz mejorada'}
-            </button>
+            <div className="form-actions">
+              <button
+                className="button button-primary"
+                disabled={busy || !privacy || !checked.length}
+                onClick={() => generate(false)}
+              >
+                {generating === 'gemini' ? 'Generando con Gemini…' : 'Generar nueva interfaz con Gemini'}
+              </button>
+              <button
+                className="button button-outline"
+                disabled={busy || !checked.length}
+                onClick={() => generate(true)}
+              >
+                {generating === 'local' ? 'Creando interfaz local…' : 'Crear nueva interfaz local'}
+              </button>
+            </div>
             <p className="field-hint">
-              Se guardará una nueva versión. Podrás evaluarla con otras sesiones y comparar sus
-              resultados.
+              Gemini utiliza las capturas y puede corregir una vez una respuesta con estructura inválida.
+              La generación local utiliza plantillas del producto y datos de ejemplo, sin enviar datos a Gemini.
+              Es un punto de partida: conserva las mejoras como pendientes y requiere revisar cuáles cubre.
             </p>
           </>
         )}
       </section>
+      {generationFailed && (
+        <p className="notice" role="status">
+          La solicitud nueva no se guardó. {data.prototipos.length
+            ? 'La vista previa y la descarga siguientes corresponden a una versión anterior guardada.'
+            : 'Todavía no existe una interfaz guardada para descargar.'}
+        </p>
+      )}
       {data.prototipos.length > 0 && (
         <section className="form-panel evaluation-form">
-          <h2>Propuestas guardadas</h2>
+          <h2>Interfaces guardadas para descargar</h2>
+          <p>Descargar conserva la versión seleccionada; no inicia otra generación.</p>
           <label htmlFor="proposal-version">Versión de la propuesta</label>
           <select
             id="proposal-version"
@@ -137,9 +172,20 @@ export default function ProposalStep({ p, data, busy, run }) {
             <h2>{proto.especificacion.titulo}</h2>
             <p>{proto.especificacion.resumen}</p>
             <p className="field-hint">
-              Generada desde la versión {proto.version_fuente} de la evaluación. Las acciones del
-              prototipo validan campos y muestran confirmaciones locales.
+              Origen: {proto.modelo === 'local-ihc' ? 'generación local' : 'Gemini'}.
+              {' '}Guardada el {new Date(proto.creado_en).toLocaleString('es-EC')} desde la matriz v{proto.version_fuente}.
+              {' '}La vista previa y el HTML descargado contienen esta misma interfaz.
             </p>
+            {proto.especificacion.pantallas.some((screen) => screen.id === 'matriz-verificacion') && (
+              <p className="notice">Esta versión anterior contiene una plantilla de revisión. Crea una nueva interfaz para obtener las pantallas del producto.</p>
+            )}
+            {proto.especificacion.mejoras_pendientes?.length > 0 && (
+              <div className="notice" role="status">
+                <strong>{proto.especificacion.mejoras_pendientes.length} mejoras pendientes de completar.</strong>
+                <p>Esta versión no declara resueltos todos los cambios solicitados. Revisa su alcance antes de validarla.</p>
+                <ul>{proto.especificacion.mejoras_pendientes.map((m) => <li key={m.codigo}><strong>{m.codigo}:</strong> {m.cambio}</li>)}</ul>
+              </div>
+            )}
             <div className="form-actions">
               <button
                 className="button button-primary"
@@ -151,7 +197,7 @@ export default function ProposalStep({ p, data, busy, run }) {
                   )
                 }
               >
-                Descargar interfaz HTML
+                Descargar HTML de esta versión
               </button>
               <button
                 className="button button-outline"
@@ -171,7 +217,7 @@ export default function ProposalStep({ p, data, busy, run }) {
               <option value="full">Escritorio · ancho disponible</option>
               <option value="mobile">Teléfono · 360 píxeles</option>
             </select>
-            <details open>
+            <details>
               <summary>Mejoras incorporadas y su origen</summary>
               <ul>
                 {proto.especificacion.mejoras_aplicadas.map((m, i) => (
