@@ -1,5 +1,7 @@
 # Interfaz HTML y cobertura del recorrido automotriz
 
+> Actualización: este archivo conserva el antecedente de la primera corrección. Consulte [CORRECCIONES_HTML_SPRINTS_ENTREGA.md](CORRECCIONES_HTML_SPRINTS_ENTREGA.md) para las correcciones posteriores, la guía del primer sprint y las pruebas de navegador ejecutadas.
+
 Fecha: 1 de diciembre de 2026. Rama: `fix/propuesta-html-funcional-y-cobertura`, basada en `develop` (`1b37271d86a9d1c5155114759acff94ae4b9f879`).
 
 ## Problema y comportamiento corregido
