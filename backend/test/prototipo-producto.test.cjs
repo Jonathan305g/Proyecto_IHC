@@ -37,3 +37,35 @@ test('los limites omitidos por el esquema remoto se transmiten como instruccione
  assert.match(remote.description,/hasta 100/)
  assert.ok(remote.description.startsWith('Titulo del producto'))
 })
+test('una plantilla conserva la marca y no declara implementados requisitos arbitrarios',()=>{
+ const build=mejora=>validarPrototipo(construirPrototipoLocal({interfaz:'Reservas Campus Norte'},[{codigo:'N06',mejora}]),['N06'])
+ const calendar=build('Agregar calendario de disponibilidad')
+ const mail=build('Enviar confirmación por correo y buscar por capacidad')
+ assert.equal(calendar.marca,'Reservas Campus Norte')
+ assert.equal(calendar.mejoras_aplicadas.length,0)
+ assert.equal(mail.mejoras_aplicadas.length,0)
+ assert.match(calendar.mejoras_pendientes[0].cambio,/calendario/)
+ assert.match(mail.mejoras_pendientes[0].cambio,/correo/)
+ const auto=construirPrototipoLocal({interfaz:'Taller Andes'},rows)
+ assert.equal(auto.marca,'Taller Andes')
+})
+test('detalle valida identidades, admite orden distinto y rechaza selectores incompletos',()=>{
+ const build=()=>construirPrototipoLocal({interfaz:'Taller Andes'},rows)
+ const value=build(),detail=value.pantallas[2]
+ detail.campos[0].opciones.reverse();detail.campos[0].valores.reverse()
+ assert.doesNotThrow(()=>validarPrototipo(value,rows.map(r=>r.codigo)))
+ delete detail.campos[0].valores // una versión anterior se enlaza por clave visible, no posición
+ assert.doesNotThrow(()=>validarPrototipo(value,rows.map(r=>r.codigo)))
+ detail.campos=[]
+ assert.throws(()=>validarPrototipo(value,rows.map(r=>r.codigo)),/selector/)
+ const duplicate=build();duplicate.pantallas[2].filas[1][0]='OT-001'
+ assert.throws(()=>validarPrototipo(duplicate,rows.map(r=>r.codigo)),/selector/)
+ const unknown=build();unknown.pantallas[2].campos[0].valores=['OT-999','OT-002']
+ assert.throws(()=>validarPrototipo(unknown,rows.map(r=>r.codigo)),/selector/)
+})
+test('la trazabilidad permite pendientes pero impide perder o duplicar un criterio',()=>{
+ const value=construirPrototipoLocal({interfaz:'Taller Andes'},rows)
+ assert.doesNotThrow(()=>validarPrototipo(value,rows.map(r=>r.codigo)))
+ value.mejoras_aplicadas.push(value.mejoras_pendientes[0])
+ assert.throws(()=>validarPrototipo(value,rows.map(r=>r.codigo)),/trazabilidad/)
+})

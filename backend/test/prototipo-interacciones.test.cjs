@@ -23,21 +23,22 @@ function fixture(){
  const downloadData=JSON.parse(html.match(/id="datos-propuesta">([\s\S]*?)<\/script>/)[1])
  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1]
  const nodes={},sections=[],nav=[]
- for(const s of downloadData.pantallas){
+ for(const [index,s] of downloadData.pantallas.entries()){
   const section=new Element(),form=new Element('form'),body=new Element('tbody'),status=new Element(),counter=new Element(),clear=new Element('button'),submit=new Element('button'),heading=new Element('h1'),evidence=new Element()
-  section.id=s.id
-  const controls=s.campos.map(f=>{const control=new Element(f.tipo==='select'?'select':'input');control.required=f.requerido;if(f.tipo==='select'){control.options=[{value:'',text:'Selecciona una opción'},...f.opciones.map((text,i)=>({value:String(i+1),text}))];control.selectedIndex=0}return control})
+  section.id='pantalla-'+index
+  const controls=s.campos.map(f=>{const control=new Element(f.tipo==='select'?'select':'input');control.required=f.requerido;if(f.tipo==='select'){control.options=[{value:'',text:'Selecciona una opción'},...f.opciones.map((text,i)=>({value:f.valores?.[i]||String(i+1),text}))];control.selectedIndex=0}return control})
   const cards=s.tarjetas.map(c=>Object.assign(new Element('p'),{textContent:c.texto}))
   const tabs=['diagnostico','evidencias'].map(name=>{const t=new Element('button');t.dataset.detailTab=name;return t})
   const panels=['diagnostico','evidencias'].map(name=>{const panel=new Element();panel.dataset.detailPanel=name;return panel})
   form.reportValidity=()=>controls.every(c=>!c.required||c.value)
   form.singles={'[type="submit"]':submit}
   section.dataset.kind=s.tipo
+  section.dataset.domain='taller'
   section.singles={'form':form,'tbody':body,'[role="status"]':status,'[data-count]':counter,'[data-clear]':clear,'select':controls.find(c=>c.tagName==='SELECT'),'[data-evidence]':evidence,'h1':heading}
   section.multiples={'[data-field]':controls,'th':s.columnas.map(()=>new Element('th')),'[data-card-value]':cards,'[data-detail-tab]':tabs,'[data-detail-panel]':panels}
   Object.assign(section,{form,body,status,counter,clear,submit,controls,cards,tabs,panels})
-  nodes[s.id]=section;sections.push(section)
-  const button=new Element('button');button.dataset.panel=s.id;button.textContent=s.titulo;nav.push(button)
+  nodes[s.id]=section;nodes[section.id]=section;sections.push(section)
+  const button=new Element('button');button.dataset.panel=section.id;button.textContent=s.titulo;nav.push(button)
  }
  nodes['datos-propuesta']={textContent:JSON.stringify(downloadData)};nodes['seccion-actual']=new Element()
  const document={getElementById:id=>nodes[id],querySelectorAll:selector=>selector==='[data-panel]'?nav:selector==='[data-screen]'?sections:[],createElement:tag=>new Element(tag)}
@@ -70,7 +71,7 @@ test('diagnostico exige seleccion, cambia los datos por orden y conserva las pes
  const {nodes,nav}=fixture(),s=nodes.diagnostico
  assert.equal(s.submit.disabled,true)
  assert.equal(s.cards[1].textContent,'No disponible')
- s.controls[0].value='2';s.controls[0].fire('change')
+ s.controls[0].value='OT-002';s.controls[0].fire('change')
  assert.equal(s.submit.disabled,false)
  assert.equal(s.cards[0].textContent,'OT-002')
  assert.equal(s.cards[1].textContent,'$30,00')

@@ -70,7 +70,7 @@ export default function ProposalStep({ p, data, busy, run }) {
       <section className="form-panel evaluation-form">
         <h2>4. Generar la interfaz mejorada</h2>
         <p>
-          Selecciona las mejoras que se aplicarán a las pantallas del producto evaluado.
+          Selecciona las mejoras que quieres incorporar a las pantallas del producto evaluado.
           Generar crea una versión nueva. Más abajo puedes recorrer y descargar las versiones guardadas.
         </p>
         {!eligible.length ? (
@@ -81,7 +81,7 @@ export default function ProposalStep({ p, data, busy, run }) {
         ) : (
           <>
             <fieldset disabled={busy}>
-              <legend>Mejoras revisadas que se incorporarán · máximo 20</legend>
+              <legend>Mejoras solicitadas para esta versión · máximo 20</legend>
               {eligible.map((f) => (
                 <label className="method-option" key={f.id}>
                   <input
@@ -128,6 +128,7 @@ export default function ProposalStep({ p, data, busy, run }) {
             <p className="field-hint">
               Gemini utiliza las capturas y puede corregir una vez una respuesta con estructura inválida.
               La generación local utiliza plantillas del producto y datos de ejemplo, sin enviar datos a Gemini.
+              Es un punto de partida: conserva las mejoras como pendientes y requiere revisar cuáles cubre.
             </p>
           </>
         )}
@@ -177,6 +178,13 @@ export default function ProposalStep({ p, data, busy, run }) {
             </p>
             {proto.especificacion.pantallas.some((screen) => screen.id === 'matriz-verificacion') && (
               <p className="notice">Esta versión anterior contiene una plantilla de revisión. Crea una nueva interfaz para obtener las pantallas del producto.</p>
+            )}
+            {proto.especificacion.mejoras_pendientes?.length > 0 && (
+              <div className="notice" role="status">
+                <strong>{proto.especificacion.mejoras_pendientes.length} mejoras pendientes de completar.</strong>
+                <p>Esta versión no declara resueltos todos los cambios solicitados. Revisa su alcance antes de validarla.</p>
+                <ul>{proto.especificacion.mejoras_pendientes.map((m) => <li key={m.codigo}><strong>{m.codigo}:</strong> {m.cambio}</li>)}</ul>
+              </div>
             )}
             <div className="form-actions">
               <button
