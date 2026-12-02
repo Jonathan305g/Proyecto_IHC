@@ -32,6 +32,8 @@ test('HTML: buscar, limpiar, combinar filtros y recorrer el diagnóstico por tec
   await expect(page.getByRole('tabpanel')).toContainText('no contiene archivos adjuntos')
   await page.getByLabel('Orden de servicio', { exact: false }).selectOption('')
   await expect(consult).toBeDisabled()
+  await page.setViewportSize({ width: 360, height: 800 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
   expect(errors).toEqual([])
 })
 test('HTML: opciones reordenadas seleccionan el registro por su identidad en versiones nuevas y antiguas', async ({ page }) => {
